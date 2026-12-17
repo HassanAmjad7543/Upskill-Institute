@@ -1,0 +1,104 @@
+/* Gallery, ported from the approved canvas (Originkit hero-03 tunnel in brand colours). */
+.gal {
+  position: relative;
+  height: 100svh;
+  min-height: 680px;
+  max-height: 1000px;
+  overflow: hidden;
+  background: #fdf2e8;
+  color: #5a0618;
+  isolation: isolate;
+}
+.gal * {
+  box-sizing: border-box;
+}
+.gal-tunnel {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+.gal-tunnel canvas {
+  display: block;
+}
+.gal-veil {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(253, 242, 232, 0.72) 0%,
+    rgba(253, 242, 232, 0.38) 36%,
+    transparent 60%
+  );
+}
+.gal-in {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  translate: -50% -50%;
+  width: min(92vw, 640px);
+  text-align: center;
+  z-index: 2;
+  pointer-events: none;
+}
+.gal-in a {
+  pointer-events: auto;
+}
+.gal-label {
+  margin: 0 0 14px;
+  font: 500 14px/1 var(--font-sans);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.gal-title {
+  margin: 0;
+  font: 700 clamp(40px, 5.2vw, 76px)/1.02 var(--font-serif);
+  letter-spacing: -0.01em;
+}
+.gal-title em {
+  font-weight: 400;
+}
+.gal-sub {
+  margin: 18px auto 0;
+  max-width: 440px;
+  font: 400 17px/1.5 var(--font-sans);
+  color: rgba(90, 6, 24, 0.82);
+}
+.gal-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 28px;
+  min-height: 52px;
+  padding: 0 28px;
+  border-radius: 999px;
+  background: #5a0618;
+  color: #fdf2e8;
+  font: 600 16px/1 var(--font-sans);
+  text-decoration: none;
+  transition:
+    transform 0.25s,
+    box-shadow 0.25s;
+}
+.gal-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(90, 6, 24, 0.22);
+  color: #fdf2e8;
+}
+.gal-btn:focus-visible {
+  outline: 3px solid #e5b45b;
+  outline-offset: 3px;
+}
+@media (max-width: 767px) {
+  .gal {
+    height: 86svh;
+    min-height: 600px;
+  }
+  .gal-sub {
+    font-size: 15px;
+  }
+}
+.gal-tunnel canvas {
+  width: 100%;
+  height: 100%;
+}

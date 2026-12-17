@@ -1,5 +1,8 @@
 import type { Metadata } from "next";
-import { Container } from "@/components/ui/Container";
+import Link from "next/link";
+import { galleryPage as g } from "@/content/gallery";
+import { GalleryGrid } from "./GalleryGrid";
+import "./gallery-page.css";
 
 export const metadata: Metadata = {
   title: "Gallery",
@@ -8,11 +11,35 @@ export const metadata: Metadata = {
 
 export default function GalleryPage() {
   return (
-    <Container as="section" className="py-32">
-      <h1 className="font-serif text-6xl font-bold">
-        Inside Upskill Star <em className="font-normal">Institute.</em>
-      </h1>
-      <p className="mt-6 max-w-xl text-lg opacity-80">The full gallery is built in a later step.</p>
-    </Container>
+    <div className="gp-wrap">
+      <div className="gp-top">
+        <Link className="gp-back" href={g.back.href}>
+          <svg
+            aria-hidden="true"
+            width="16"
+            height="16"
+            viewBox="0 0 16 16"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.8"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          >
+            <path d="M13 8H3M7 4L3 8l4 4" />
+          </svg>{" "}
+          {g.back.label}
+        </Link>
+      </div>
+      <header className="gp-head">
+        <p className="gp-label">{g.label}</p>
+        <h1 className="gp-title">
+          {g.title.before}
+          <em>{g.title.em}</em>
+        </h1>
+        <p className="gp-sub">{g.sub}</p>
+      </header>
+      <GalleryGrid />
+      <p className="gp-note">{g.note}</p>
+    </div>
   );
 }
