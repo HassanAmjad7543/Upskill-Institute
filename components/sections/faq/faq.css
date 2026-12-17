@@ -1,0 +1,184 @@
+/* FAQ, ported from the approved canvas: sleepy chef hat on the left, questions open like messages. */
+.fqs {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: 48px;
+  padding: 110px 48px 110px 56px;
+  background: #fdf2e8;
+  color: #5a0618;
+  font-family: var(--font-sans);
+}
+.fqs * {
+  box-sizing: border-box;
+}
+.fqs-left {
+  display: flex;
+  flex-direction: column;
+}
+.fqs-label {
+  margin: 0 0 22px;
+  font: 600 15px/1 var(--font-sans);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.fqs-title {
+  margin: 0;
+  font: 700 clamp(56px, 6.4vw, 104px)/0.92 var(--font-serif);
+  letter-spacing: -0.02em;
+}
+.fqs-title em {
+  font-weight: 400;
+}
+.fqs-ill {
+  margin-top: auto;
+  padding-top: 40px;
+  width: min(100%, 520px);
+}
+.fqs-ill svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.fqs-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding-top: 56px;
+}
+.fqs-item {
+  display: flex;
+  flex-direction: column;
+}
+.fqs-q {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 22px 30px;
+  border: 1.5px solid transparent;
+  border-radius: 44px;
+  background: #f3e2d4;
+  color: #5a0618;
+  font: 500 19px/1.3 var(--font-sans);
+  cursor: pointer;
+  transition:
+    width 0.45s cubic-bezier(0.2, 0.8, 0.2, 1),
+    background-color 0.3s,
+    border-color 0.3s;
+}
+.fqs-q:hover {
+  background: #efd7c5;
+}
+.fqs-q:focus-visible {
+  outline: 3px solid #e5b45b;
+  outline-offset: 3px;
+}
+.fqs-item.open .fqs-q {
+  width: var(--qw, 60%);
+  background: transparent;
+  border-color: #5a0618;
+}
+.fqs-a {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.fqs-a > div {
+  overflow: hidden;
+}
+.fqs-a p {
+  margin: 14px 0 0 auto;
+  max-width: 78%;
+  padding: 24px 32px;
+  border-radius: 32px;
+  border: 1.5px solid rgba(90, 6, 24, 0.35);
+  background: #fffaf5;
+  font: 400 18px/1.5 var(--font-sans);
+  opacity: 0;
+  transform: translateY(10px);
+  transition:
+    opacity 0.35s 0.1s,
+    transform 0.45s 0.1s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.fqs-item.open .fqs-a {
+  grid-template-rows: 1fr;
+}
+.fqs-item.open .fqs-a p {
+  opacity: 1;
+  transform: none;
+}
+@keyframes fqs-zf {
+  0%,
+  100% {
+    transform: translate(0, 0);
+    opacity: 1;
+  }
+  50% {
+    transform: translate(4px, -8px);
+    opacity: 0.75;
+  }
+}
+@keyframes fqs-breathe {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.25);
+  }
+}
+.fqs-ill .z {
+  animation: fqs-zf 3s ease-in-out infinite;
+  transform-box: fill-box;
+}
+.fqs-ill .z1 {
+  animation-delay: 0.4s;
+}
+.fqs-ill .z2 {
+  animation-delay: 0.8s;
+}
+.fqs-ill .bubble {
+  animation: fqs-breathe 2.6s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+@media (prefers-reduced-motion: reduce) {
+  .fqs-ill * {
+    animation: none !important;
+  }
+  .fqs-q,
+  .fqs-a,
+  .fqs-a p {
+    transition: none;
+  }
+}
+@media (max-width: 900px) {
+  .fqs {
+    grid-template-columns: 1fr;
+    padding: 72px 20px;
+  }
+  .fqs-ill {
+    width: min(100%, 360px);
+  }
+  .fqs-list {
+    padding-top: 8px;
+  }
+  .fqs-q {
+    font-size: 17px;
+    padding: 18px 24px;
+  }
+  .fqs-a p {
+    max-width: 92%;
+    font-size: 16px;
+    padding: 20px 24px;
+  }
+}
+/* Save-Data and low-end devices with motion off: the hat sleeps without moving. */
+html[data-motion="none"] .fqs-ill * {
+  animation: none !important;
+}
+html[data-motion="none"] .fqs-q,
+html[data-motion="none"] .fqs-a,
+html[data-motion="none"] .fqs-a p {
+  transition: none;
+}

@@ -1,0 +1,191 @@
+/* Student stories, ported from the approved canvas (StaggerTestimonials in brand colours). */
+.sto {
+  position: relative;
+  background: #fdf2e8;
+  color: #5a0618;
+  padding: 110px 0 90px;
+}
+.sto-head {
+  max-width: 1200px;
+  margin: 0 auto 24px;
+  padding: 0 24px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+.sto-label {
+  margin: 0 0 14px;
+  font: 500 14px/1 var(--font-sans);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.sto-title {
+  margin: 0;
+  font: 700 clamp(40px, 5vw, 72px)/1.02 var(--font-serif);
+  letter-spacing: -0.01em;
+}
+.sto-title em {
+  font-weight: 400;
+}
+.sto-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  font: 600 15px/1 var(--font-sans);
+  color: #5a0618;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.sto-link:focus-visible {
+  outline: 3px solid #e5b45b;
+  outline-offset: 3px;
+}
+.sto-stage {
+  min-height: 600px;
+}
+@media (max-width: 767px) {
+  .sto {
+    padding: 72px 0 56px;
+  }
+}
+
+/* Carousel (StaggerTestimonials). Colours: the canvas's scoped theme. */
+.sto-scope {
+  --sto-primary: hsl(347 88% 19%);
+  --sto-on-primary: hsl(29 84% 95%);
+  --sto-card: hsl(30 100% 98%);
+  --sto-border: hsl(19 40% 84%);
+  --sto-muted: hsl(27 56% 89%);
+  --sto-muted-fg: hsl(346 41% 34%);
+  position: relative;
+  width: 100%;
+  height: 600px;
+  overflow: hidden;
+  background: hsl(27 56% 89% / 0.3);
+  color: var(--sto-primary);
+  font-family: var(--font-sans);
+}
+.sto-scope *,
+.sto-scope *::before,
+.sto-scope *::after {
+  box-sizing: border-box;
+}
+.sto-card {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 0;
+  margin: 0;
+  padding: 32px;
+  cursor: pointer;
+  border: 2px solid var(--sto-border);
+  background: var(--sto-card);
+  color: var(--sto-primary);
+  clip-path: polygon(
+    50px 0%,
+    calc(100% - 50px) 0%,
+    100% 50px,
+    100% 100%,
+    calc(100% - 50px) 100%,
+    50px 100%,
+    0 100%,
+    0 0
+  );
+  box-shadow: 0 0 0 0 transparent;
+  transition: all 0.5s ease-in-out;
+}
+.sto-card:hover {
+  border-color: hsl(347 88% 19% / 0.5);
+}
+.sto-card.is-center {
+  z-index: 10;
+  background: var(--sto-primary);
+  color: var(--sto-on-primary);
+  border-color: var(--sto-primary);
+  box-shadow: 0 8px 0 4px var(--sto-border);
+}
+.sto-corner {
+  position: absolute;
+  right: -2px;
+  top: 48px;
+  display: block;
+  width: 70.71px;
+  height: 2px;
+  background: var(--sto-border);
+  transform: rotate(45deg);
+  transform-origin: top right;
+}
+.sto-avatar {
+  display: block;
+  margin-bottom: 16px;
+  width: 48px;
+  height: 56px;
+  object-fit: cover;
+  object-position: top;
+  background: var(--sto-muted);
+  box-shadow: 3px 3px 0 hsl(29 84% 95%);
+}
+.sto-quote {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.5;
+  font-weight: 500;
+}
+.sto-by {
+  position: absolute;
+  left: 32px;
+  right: 32px;
+  bottom: 32px;
+  margin-top: 8px;
+  font-size: 14px;
+  line-height: 20px;
+  font-style: italic;
+  color: var(--sto-muted-fg);
+}
+.sto-card.is-center .sto-by {
+  color: hsl(29 84% 95% / 0.8);
+}
+.sto-nav {
+  position: absolute;
+  bottom: 16px;
+  left: 50%;
+  display: flex;
+  gap: 8px;
+  transform: translateX(-50%);
+}
+.sto-arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  padding: 0;
+  cursor: pointer;
+  border: 2px solid var(--sto-border);
+  background: hsl(29 84% 95%);
+  color: var(--sto-primary);
+  font: inherit;
+  transition:
+    background-color 0.15s,
+    color 0.15s;
+}
+.sto-arrow:hover {
+  background: var(--sto-primary);
+  color: var(--sto-on-primary);
+}
+.sto-arrow:focus-visible {
+  outline: 2px solid hsl(39 73% 63%);
+  outline-offset: 2px;
+}
+@media (min-width: 640px) {
+  .sto-quote {
+    font-size: 20px;
+    line-height: 28px;
+  }
+}
+html[data-motion="none"] .sto-card {
+  transition: none;
+}
