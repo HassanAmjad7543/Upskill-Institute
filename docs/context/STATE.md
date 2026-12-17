@@ -7,12 +7,15 @@ _Last updated: 2026-12-17_
 - Scaffold: Next.js 16, Tailwind 4, GSAP + Lenis, motion tiers, design tokens, tests.
 - Homepage sections exist as placeholders in canvas order; the hero already uses the letter reveal.
 - Built from the canvas: Header, Hero, Arch band, About, Courses, How it works (Lottie icons in `public/lottie/`),
-  Gallery (3D tunnel, three.js loaded lazily) and the `/gallery` page, Student stories, FAQ.
+  Gallery (3D tunnel, three.js loaded lazily) and the `/gallery` page, Student stories, FAQ,
+  Final call (variant A, advisor chat) and Footer F.
 
 ## Next
 
-Build the homepage section by section from the approved canvas, each on its own branch:
-Menu C, Final call (variant A), Footer F.
+- Menu C (on hold).
+- Mobile layouts.
+- A server destination for the advisor-chat enquiry (email, CRM or sheet). Until then
+  `components/sections/final-call/send-enquiry.ts` opens the enquiry in WhatsApp, ready to send.
 
 ## Open content (placeholders in `content/site.ts`)
 
