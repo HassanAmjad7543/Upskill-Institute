@@ -21,7 +21,7 @@ test("homepage renders every section in order without errors", async ({ page }) 
   });
 
   await page.goto("/");
-  await expect(page.getByRole("heading", { level: 1 })).toContainText("first kitchen job");
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("kitchens work");
 
   const tops: number[] = [];
   for (const id of SECTION_IDS) {
@@ -33,6 +33,11 @@ test("homepage renders every section in order without errors", async ({ page }) 
   }
   expect([...tops].sort((a, b) => a - b)).toEqual(tops);
   expect(errors).toEqual([]);
+});
+
+test("no text shows a raw unicode escape", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.locator("body")).not.toContainText("\\u20");
 });
 
 test("reduced motion: tier none and the hero heading is visible at once", async ({ browser }) => {

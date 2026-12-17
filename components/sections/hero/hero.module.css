@@ -1,0 +1,222 @@
+.hero {
+  position: relative;
+  overflow-x: clip;
+  background: var(--color-ivory);
+  color: var(--color-burgundy);
+}
+
+.wrap {
+  position: relative;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 56px 32px 0;
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: clamp(48px, 7.6vw, 110px);
+  line-height: 0.96;
+  letter-spacing: -0.02em;
+}
+
+.line {
+  display: block;
+}
+
+.word {
+  position: relative;
+  display: inline-block;
+}
+
+.indent {
+  margin-left: 0.42em;
+}
+
+.corner {
+  display: block;
+  margin-top: 40px;
+  text-align: right;
+}
+
+.ico {
+  position: absolute;
+  width: 0.58em;
+  height: 0.58em;
+  pointer-events: none;
+  color: var(--color-burgundy);
+}
+
+.sub {
+  position: absolute;
+  left: 32px;
+  bottom: 0;
+  display: flex;
+  max-width: 380px;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.subText {
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.6;
+  color: #6a2632;
+}
+
+.ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* ---- play badge ---- */
+.playBadge {
+  position: absolute;
+  top: calc(0.96 * clamp(48px, 7.6vw, 110px) - 28px);
+  right: 32px;
+  display: flex;
+  width: 168px;
+  height: 168px;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+}
+
+.playRing {
+  position: absolute;
+  inset: 0;
+  animation: spin 14s linear infinite;
+}
+
+.playBadge:hover .playRing {
+  animation-play-state: paused;
+}
+
+.playRingText {
+  fill: var(--color-burgundy);
+  font: 600 14px var(--font-sans);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.playDot {
+  position: relative;
+  display: inline-flex;
+  width: 76px;
+  height: 76px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--color-burgundy);
+  color: var(--color-ivory);
+  transition: transform 0.4s var(--ease-pop);
+}
+
+.playBadge:hover .playDot {
+  transform: scale(1.08);
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ---- photo strip ---- */
+.marquee {
+  position: relative;
+  z-index: 1;
+  margin-top: 64px;
+  overflow: hidden;
+}
+
+.marqueeTrack {
+  display: flex;
+  width: max-content;
+  align-items: flex-end;
+  margin-left: -8%;
+  animation: marquee 45s linear infinite;
+  will-change: transform;
+}
+
+.marquee:hover .marqueeTrack {
+  animation-play-state: paused;
+}
+
+.marqueeSet {
+  display: flex;
+  flex: none;
+  align-items: flex-end;
+  gap: 16px;
+  padding-right: 16px;
+}
+
+.photo {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+  border-radius: 18px;
+  background: repeating-linear-gradient(135deg, #f5e1d0 0 12px, #eed6c3 12px 24px);
+  color: #6a2632;
+  font:
+    500 12px/1.4 ui-monospace,
+    Menlo,
+    monospace;
+  letter-spacing: 0.06em;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* Burgundy band behind the bottom of the photos; it leads into the arch band below. */
+.band {
+  position: absolute;
+  top: calc(100% - 100vw * 120 / 1440);
+  left: 0;
+  right: 0;
+  z-index: 0;
+  line-height: 0;
+  pointer-events: none;
+}
+
+.band svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+:global(html[data-motion="none"]) .playRing,
+:global(html[data-motion="none"]) .marqueeTrack {
+  animation: none;
+}
+
+@media (max-width: 900px) {
+  .wrap {
+    padding: 40px 20px 0;
+  }
+  .sub {
+    position: static;
+    margin-top: 32px;
+  }
+  .corner {
+    margin-top: 16px;
+  }
+  .playBadge {
+    position: relative;
+    top: auto;
+    right: auto;
+    margin: 24px 0 0 auto;
+  }
+}
