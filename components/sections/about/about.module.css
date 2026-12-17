@@ -1,0 +1,311 @@
+.pin {
+  position: relative;
+  height: 260svh;
+  background: var(--color-ivory);
+  view-timeline: --about block;
+}
+
+.stick {
+  position: sticky;
+  top: 0;
+  display: flex;
+  height: 100svh;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(20px, 3vw, 40px);
+  padding: 0 clamp(20px, 4vw, 64px);
+}
+
+.label {
+  margin: 0;
+  font: 500 max(12px, calc(100vw * 18 / 1440)) / 1 var(--font-sans);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-burgundy);
+}
+
+.body {
+  position: relative;
+  max-width: calc(100vw * 1040 / 1440);
+}
+
+.text {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: calc(100vw * 64 / 1440);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -1px;
+  text-align: center;
+  text-wrap: balance;
+  color: var(--color-burgundy);
+}
+
+.text em {
+  font-style: italic;
+}
+
+.w {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.ch {
+  display: inline-block;
+  transform-origin: 50% 60%;
+}
+
+/* ---- doodles ---- */
+.doodle {
+  position: absolute;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.1em;
+  font-size: calc(100vw * 34 / 1440);
+  pointer-events: none;
+}
+
+.dic {
+  width: 2.7em;
+  height: 2.7em;
+  overflow: visible;
+}
+
+.dnote {
+  font-family: var(--font-hand);
+  font-weight: 600;
+  font-size: 1em;
+  line-height: 1;
+  color: var(--color-burgundy);
+  white-space: nowrap;
+  text-align: center;
+}
+
+.d1 {
+  right: calc(100vw * -136 / 1440);
+  top: calc(100vw * -34 / 1440);
+  rotate: 7deg;
+}
+
+.d2 {
+  left: calc(100vw * -180 / 1440);
+  top: calc(100vw * 160 / 1440);
+  rotate: -8deg;
+}
+
+.d3 {
+  right: calc(100vw * -170 / 1440);
+  bottom: calc(100vw * -78 / 1440);
+  flex-direction: row;
+  gap: 0.3em;
+  rotate: -5deg;
+}
+
+.d3 .dic {
+  width: 2.3em;
+  height: 2.3em;
+}
+
+@media (max-width: 991px) {
+  .text {
+    font-size: calc(100vw * 46 / 834);
+  }
+}
+
+@media (max-width: 767px) {
+  .text {
+    font-size: calc(100vw * 38 / 550);
+  }
+  .body {
+    max-width: calc(100vw * 432 / 550);
+  }
+  .doodle {
+    font-size: 20px;
+  }
+  .d1 {
+    right: -4px;
+    top: -96px;
+  }
+  .d2 {
+    left: -4px;
+    top: auto;
+    bottom: -104px;
+  }
+  .d3 {
+    right: -4px;
+    bottom: -96px;
+  }
+  .d2 .dnote br {
+    display: none;
+  }
+}
+
+@media (max-width: 479px) {
+  .text {
+    font-size: calc(100vw * 32 / 390);
+  }
+  .body {
+    max-width: calc(100vw * 340 / 390);
+  }
+}
+
+/* ---- scroll-driven fill (only where the browser supports it) ---- */
+@supports (animation-timeline: view()) {
+  .ch {
+    animation: about-fill linear both;
+    animation-timeline: --about;
+    animation-range: contain calc(var(--p) * 1%) contain calc(var(--p) * 1% + 7%);
+  }
+
+  .dl {
+    stroke-dasharray: 1 1;
+    animation: d-draw linear both;
+    animation-timeline: --about;
+  }
+
+  .db {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: d-blob linear both;
+    animation-timeline: --about;
+  }
+
+  .dnote {
+    animation: d-note linear both;
+    animation-timeline: --about;
+  }
+
+  .d1 .dl,
+  .d1 .db {
+    animation-range: contain 34% contain 40%;
+  }
+  .d1 .dnote {
+    animation-range: contain 38% contain 42%;
+  }
+  .d2 .dl,
+  .d2 .db {
+    animation-range: contain 70% contain 76%;
+  }
+  .d2 .dnote {
+    animation-range: contain 74% contain 78%;
+  }
+  .d3 .dl,
+  .d3 .db {
+    animation-range: contain 91% contain 97%;
+  }
+  .d3 .dnote {
+    animation-range: contain 95% contain 99%;
+  }
+
+  /* Low-end devices: colour only, no per-letter scale and tilt. */
+  :global(html[data-motion="lite"]) .ch {
+    animation-name: about-fill-lite;
+  }
+}
+
+@keyframes about-fill {
+  from {
+    color: rgb(90 6 24 / 0.16);
+    scale: 1;
+    rotate: 0deg;
+  }
+  50% {
+    color: #9e2a40;
+    scale: 1.12;
+    rotate: var(--r);
+  }
+  to {
+    color: var(--color-burgundy);
+    scale: 1;
+    rotate: 0deg;
+  }
+}
+
+@keyframes about-fill-lite {
+  from {
+    color: rgb(90 6 24 / 0.16);
+  }
+  to {
+    color: var(--color-burgundy);
+  }
+}
+
+@keyframes d-draw {
+  from {
+    stroke-dashoffset: 1px;
+    opacity: 0;
+  }
+  6% {
+    opacity: 1;
+  }
+  to {
+    stroke-dashoffset: 0px;
+    opacity: 1;
+  }
+}
+
+@keyframes d-blob {
+  from {
+    opacity: 0;
+    scale: 0.2;
+  }
+  60% {
+    opacity: 0.55;
+    scale: 1.18;
+  }
+  to {
+    opacity: 0.55;
+    scale: 1;
+  }
+}
+
+@keyframes d-note {
+  from {
+    opacity: 0;
+    translate: 0 8px;
+    clip-path: inset(-0.4em 100% -0.4em -0.4em);
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+    clip-path: inset(-0.4em -0.5em -0.4em -0.4em);
+  }
+}
+
+/* Reduced motion: no pinning, nothing moves, the paragraph is simply shown. */
+@media (prefers-reduced-motion: reduce) {
+  .pin {
+    height: auto;
+  }
+  .stick {
+    position: static;
+    height: auto;
+    padding-block: 120px;
+  }
+  .ch,
+  .dl,
+  .db,
+  .dnote {
+    animation: none !important;
+  }
+}
+
+:global(html[data-motion="none"]) .pin {
+  height: auto;
+}
+
+:global(html[data-motion="none"]) .stick {
+  position: static;
+  height: auto;
+  padding-block: 120px;
+}
+
+:global(html[data-motion="none"]) .ch,
+:global(html[data-motion="none"]) .dl,
+:global(html[data-motion="none"]) .db,
+:global(html[data-motion="none"]) .dnote {
+  animation: none !important;
+}
