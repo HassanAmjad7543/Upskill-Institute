@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1290" height="725" viewBox="170 50 1290 725" role="img" aria-labelledby="logo-title logo-description">
+<title id="logo-title">Upskill Star Institute</title>
+<desc id="logo-description">Reconstructed vector logo with gold serving cloche, black outlined lettering, burgundy star and gold swoosh. All lettering is converted to vector paths.</desc>
+<defs>
+  <linearGradient id="burgundy" x1="1030" y1="150" x2="1350" y2="715" gradientUnits="userSpaceOnUse"><stop stop-color="#800d2c"/><stop offset=".47" stop-color="#870e2b"/><stop offset="1" stop-color="#8a102e"/></linearGradient>
+  <linearGradient id="black" x1="270" y1="425" x2="1100" y2="575" gradientUnits="userSpaceOnUse"><stop stop-color="#292728"/><stop offset=".48" stop-color="#2b292a"/><stop offset="1" stop-color="#292728"/></linearGradient>
+  <linearGradient id="steamGold" x1="775" y1="173" x2="852" y2="116" gradientUnits="userSpaceOnUse"><stop stop-color="#b17d2a"/><stop offset=".22" stop-color="#c58e3b"/><stop offset=".52" stop-color="#edc37d"/><stop offset=".76" stop-color="#dfab58"/><stop offset="1" stop-color="#ae7c2b"/></linearGradient>
+  <linearGradient id="steamGold2" x1="806" y1="207" x2="880" y2="155" gradientUnits="userSpaceOnUse"><stop stop-color="#ac7929"/><stop offset=".43" stop-color="#ecc17a"/><stop offset=".7" stop-color="#d8a354"/><stop offset="1" stop-color="#ab7828"/></linearGradient>
+  <linearGradient id="rimGold" x1="531" y1="360" x2="940" y2="320" gradientUnits="userSpaceOnUse"><stop stop-color="#ac7b2e"/><stop offset=".23" stop-color="#cc9b4e"/><stop offset=".5" stop-color="#e4b56a"/><stop offset=".65" stop-color="#d6a358"/><stop offset="1" stop-color="#ad7b2b"/></linearGradient>
+  <radialGradient id="domeGold" cx="0" cy="0" r="1" gradientTransform="translate(720 308) scale(206 153)" gradientUnits="userSpaceOnUse"><stop stop-color="#fffaf1"/><stop offset=".20" stop-color="#fff5e7"/><stop offset=".41" stop-color="#f6dfb9"/><stop offset=".66" stop-color="#e2b46d"/><stop offset=".87" stop-color="#c48d3c"/><stop offset="1" stop-color="#b07c2b"/></radialGradient>
+  <radialGradient id="knobGold" cx=".30" cy=".28" r=".82"><stop stop-color="#fff0d2"/><stop offset=".38" stop-color="#eac184"/><stop offset=".72" stop-color="#c18d3b"/><stop offset="1" stop-color="#ae7d2b"/></radialGradient>
+  <linearGradient id="neckGold"><stop stop-color="#a87729"/><stop offset=".32" stop-color="#f6dbab"/><stop offset=".58" stop-color="#d9aa60"/><stop offset="1" stop-color="#ad7929"/></linearGradient>
+  <linearGradient id="plateGold" x1="505" y1="402" x2="858" y2="391" gradientUnits="userSpaceOnUse"><stop stop-color="#af7c2d"/><stop offset=".35" stop-color="#d6a452"/><stop offset=".60" stop-color="#e6bd7c"/><stop offset=".83" stop-color="#d2a052"/><stop offset="1" stop-color="#d5a456"/></linearGradient>
+  <linearGradient id="plateRim" x1="505" y1="405" x2="855" y2="400" gradientUnits="userSpaceOnUse"><stop stop-color="#a87528"/><stop offset=".54" stop-color="#b17f30"/><stop offset=".81" stop-color="#a67528"/><stop offset="1" stop-color="#d5a456"/></linearGradient>
+  <linearGradient id="sweepGold" x1="185" y1="687" x2="1026" y2="618" gradientUnits="userSpaceOnUse"><stop stop-color="#af7c2b"/><stop offset=".22" stop-color="#bd8636"/><stop offset=".43" stop-color="#dfa959"/><stop offset=".58" stop-color="#efc789"/><stop offset=".67" stop-color="#f1d09a"/><stop offset=".82" stop-color="#d4a052"/><stop offset="1" stop-color="#ad7a2a"/></linearGradient>
+  <linearGradient id="sweepEdge" x1="185" y1="725" x2="1026" y2="618" gradientUnits="userSpaceOnUse"><stop stop-color="#b07c2a"/><stop offset=".45" stop-color="#ae7a29"/><stop offset=".65" stop-color="#b88432"/><stop offset=".81" stop-color="#d7ac68"/><stop offset="1" stop-color="#ad7b2c"/></linearGradient>
+</defs>
+
+<g id="cloche" aria-label="Gold serving cloche and steam">
+  <path id="steam-left" fill="url(#steamGold)" d="M835 67 C857 87 857 111 832 133 C812 150 776 166 788 199 C771 181 770 160 790 140 C811 119 853 102 835 67 Z"/>
+  <path id="steam-right" fill="url(#steamGold2)" d="M870 106 C886 126 883 147 866 164 C845 184 802 199 815 230 C798 210 802 188 822 170 C842 151 880 139 870 106 Z"/>
+  <path id="handle-neck" fill="url(#neckGold)" d="M731 241 C735 248 731 253 727 259 L770 259 C765 253 762 249 765 241 Z"/>
+  <path id="handle" fill="url(#knobGold)" d="M715 227 C715 215 729 206 747 206 C765 206 781 216 781 229 C781 240 766 247 748 247 C730 247 715 239 715 227 Z"/>
+  <path id="handle-glint" fill="#fff7e7" d="M722 227 C722 217 739 209 754 213 C742 214 732 220 728 228 Q726 233 729 235 C724 235 722 232 722 227 Z"/>
+  <path id="dome-rim" fill="url(#rimGold)" d="M531 391 C548 342 597 300 652 277 C682 264 712 257 744 256 C820 253 895 286 940 345 L789 370 C706 367 625 374 531 391 Z M567 374 L594 369 C627 319 677 289 736 276 C677 279 617 309 580 353 C575 361 571 368 567 374 Z M567 374 C600 310 663 269 740 266 C798 263 845 283 885 317 C846 288 801 275 753 275 C675 271 609 311 567 374 Z" fill-rule="evenodd"/>
+  <path id="dome-face" fill="url(#domeGold)" d="M594 369 C630 313 681 285 736 276 C742 275 748 275 753 275 C806 275 851 290 885 317 C905 326 924 336 940 345 L789 370 C723 368 661 373 594 376 Z"/>
+  <path id="cloche-base" fill="url(#plateGold)" d="M505 406 C573 383 681 377 774 380 L857 401 C746 392 618 394 505 406 Z"/>
+  <path id="base-edge" fill="url(#plateRim)" d="M505 406 C575 393 695 392 770 393 C800 394 832 397 857 401 C746 393 618 395 505 406 Z"/>
+</g>
+<g id="star" aria-label="Burgundy open star"><path fill="url(#burgundy)" d="M823 378 L1038 348 L1127.5 142 L1201 330 L1442 291 L1250 467 L1374.5 716 L1153 590 L966 693 L1149 533.5 L1263 599.5 L1187 463 L1320 352 L1160 382 L1121 264 L1074 387 L944 400 L992 422 Z"/></g>
+<g id="upskill-wordmark" fill="url(#black)" aria-label="UPSKILL">
+  <path id="letter-U" d="M269.5 425 H306.7 V512 C306.7 533.6 317.3 544.9 338.8 544.9 C359.4 544.9 371 533 371 512 V425 H408.4 V512.4 C408.4 553 381 575 339 575 C297 575 269.5 552 269.5 512.4 Z"/>
+  <path id="letter-P" fill-rule="evenodd" d="M429 425 H494 C529.8 425 552.3 444.7 552.3 475.3 C552.3 506.5 531.3 525.7 494 525.7 H466 V571 H429 Z M466 454 V497.2 H490.5 C506.8 497.2 515.4 489.3 515.4 475.7 C515.4 462 506.8 454 490.5 454 Z"/>
+  <path id="letter-S" d="M676 441 L657.5 467 C645 456.9 634.8 451 619 451 C607.4 451 599.1 455.6 599.1 464.2 C599.1 473.1 607.7 476.4 630 482.7 C659.9 490.7 679.2 501.4 679.2 528.1 C679.2 556.8 656.8 574.8 620.1 574.8 C595.4 574.8 574 565.5 556.5 550.5 L575.6 524.5 C590.1 538.1 604.1 545.6 620.9 545.6 C634.5 545.6 642.8 541 642.8 531.1 C642.8 522.9 635.3 518.9 614.2 513.3 C583.7 505.2 563.8 493.1 563.8 467.8 C563.8 440.5 585 422.4 619.3 422.4 C641.9 422.4 660.3 429.5 676 441 Z"/>
+  <path id="letter-K" d="M693.6 425 H730.5 V485.4 L782.9 425 H826.3 L768.4 489.3 L829.1 571 H785.4 L744.4 515 L730.5 530.1 V571 H693.6 Z"/>
+  <path id="letter-I" d="M841.2 425 H878 V571 H841.2 Z"/>
+  <path id="letter-L1" d="M899.9 425 H936 V541.8 H997.4 V571 H899.9 Z"/>
+  <path id="letter-L2" d="M1013 425 H1049.4 V541.8 H1111.5 L1080.3 571 H1013 Z"/>
+</g>
+<g id="gold-swoosh"><path fill="url(#sweepGold)" d="M184 725 C336 608 513 589 672 589 C815 586 945 600 1026 616.5 L979 660 C848 634 718 620 608 624 C430 627 298 663 184 725 Z"/><path fill="url(#sweepEdge)" d="M184 725 C337 636 476 615 608 619 C743 616 869 633 979 656 L979 660 C848 634 718 620 608 624 C430 627 298 663 184 725 Z"/></g>
+<g id="institute-wordmark" fill="#2b292a" aria-label="INSTITUTE">
+ <path d="M397.4 705.3 H408.4 V756 H397.4 Z"/>
+ <path d="M450.4 705.3 H460 L487.1 737.7 V705.3 H498 V756 H488.4 L461.3 723.7 V756 H450.4 Z"/>
+ <path d="M574.6 710.6 L569 718.2 C563.7 714.4 559.5 712.8 554.9 712.8 C550.4 712.8 547.7 715.2 547.7 718 C547.7 722.2 552.1 723.3 560.9 725.6 C571.6 728.3 576.7 732.5 576.7 741.1 C576.7 751 568.7 756.8 556.7 756.8 C548.7 756.8 541.1 754 535.8 749.4 L541.6 741.7 C546.7 745.9 551.9 748 557.5 748 C562.7 748 565.9 745.7 565.9 742 C565.9 738.4 562.6 736.9 554.5 734.8 C543.1 731.9 537.4 728.2 537.4 719.4 C537.4 710.3 545.1 704.5 555.5 704.5 C562.9 704.5 569.6 706.7 574.6 710.6 Z"/>
+ <path d="M610.5 705.3 H653 V714.7 H637 V756 H626 V714.7 H610.5 Z"/>
+ <path d="M692.4 705.3 H703.4 V756 H692.4 Z"/>
+ <path d="M743 705.3 H785.5 V714.7 H769.6 V756 H758.6 V714.7 H743 Z"/>
+ <path d="M824.8 705.3 H835.7 V735 C835.7 743.1 840.4 747.5 847.5 747.5 C855.1 747.5 859.7 743.1 859.7 735 V705.3 H870.6 V735.3 C870.6 749.2 861.7 756.8 847.5 756.8 C833.5 756.8 824.8 749.2 824.8 735.3 Z"/>
+ <path d="M908.7 705.3 H951.5 V714.7 H935.5 V756 H924.5 V714.7 H908.7 Z"/>
+ <path d="M991 705.3 H1029 V714.7 H1001.8 V726.1 H1025.2 V735.2 H1001.8 V746.6 H1029.2 V756 H991 Z"/>
+</g>
+<g id="gold-side-bars" fill="#d4a251"><rect x="222.5" y="726.7" width="136" height="9"/><rect x="1069.5" y="726.7" width="136" height="9"/></g>
+</svg>

@@ -1,22 +1,73 @@
-import { SplitReveal } from "@/components/motion/SplitReveal";
-import { Container } from "@/components/ui/Container";
+import { WhatsAppIcon } from "@/components/illustrations/icons/WhatsAppIcon";
+import { ButtonLink } from "@/components/ui/ButtonLink";
+import { hero } from "@/content/home";
 import { site } from "@/content/site";
+import { whatsappLink } from "@/lib/whatsapp";
+import { HeroHeading } from "./HeroHeading";
+import { ClocheIcon, CupcakeIcon, PanIcon } from "./HeroIcons";
+import { PhotoMarquee } from "./PhotoMarquee";
+import { PlayBadge } from "./PlayBadge";
+import styles from "./hero.module.css";
 
-/** Hero placeholder that already uses the Apple-style letter reveal. Built for real in its own step. */
+/** Hero from the canvas: the big heading with hand-drawn icons, play badge, CTAs and the photo strip. */
 export function HeroSection() {
+  const h = hero.heading;
   return (
-    <section id="top" aria-labelledby="hero-title" className="bg-ivory pt-40 pb-28">
-      <Container>
-        <p className="text-sm font-semibold tracking-[0.14em] uppercase">Hands-on courses in Dubai</p>
-        <SplitReveal
-          as="h1"
-          id="hero-title"
-          onScroll={false}
-          className="mt-6 max-w-5xl font-serif text-[clamp(52px,7.2vw,112px)] leading-[0.95] font-bold tracking-tight"
-        >
-          {site.tagline}
-        </SplitReveal>
-      </Container>
+    <section id="top" aria-labelledby="hero-title" className={styles.hero}>
+      <div className={styles.wrap}>
+        <p className="sr-only">{hero.eyebrow}</p>
+        <HeroHeading className={styles.title}>
+          <span className={styles.line}>
+            {h.lineA.before}
+            <span className={styles.word}>
+              {h.lineA.word}
+              <PanIcon className={styles.ico} />
+            </span>
+            {h.lineA.after} <br />
+            <span className={`${styles.word} ${styles.indent}`}>
+              {h.lineB.word1}
+              <CupcakeIcon className={styles.ico} />
+            </span>
+            {h.lineB.middle}
+            <span className={styles.word}>
+              {h.lineB.word2}
+              <ClocheIcon className={styles.ico} />
+            </span>
+          </span>{" "}
+          <span className={styles.corner}>
+            {h.corner.line1} <br />
+            <em>{h.corner.line2}</em>
+          </span>
+        </HeroHeading>
+
+        <PlayBadge />
+
+        <div className={styles.sub}>
+          <p className={styles.subText}>{hero.sub}</p>
+          <div className={styles.ctas}>
+            <ButtonLink
+              href={whatsappLink(site.whatsappNumber, hero.primaryCta.message)}
+              variant="burgundy"
+              external
+              className="min-h-13"
+            >
+              <WhatsAppIcon />
+              {hero.primaryCta.label}
+            </ButtonLink>
+            <ButtonLink href={hero.secondaryCta.href} variant="outline" className="min-h-13">
+              {hero.secondaryCta.label}
+            </ButtonLink>
+          </div>
+        </div>
+      </div>
+
+      <PhotoMarquee />
+
+      <div className={styles.band} aria-hidden="true">
+        <svg viewBox="0 0 1440 120" preserveAspectRatio="none">
+          <path d="M-220 60 H1660" fill="none" stroke="var(--color-burgundy)" strokeWidth="120" />
+        </svg>
+      </div>
     </section>
   );
 }

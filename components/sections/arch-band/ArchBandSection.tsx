@@ -6,7 +6,7 @@ export function ArchBandSection() {
     <SectionPlaceholder
       id="arch-band"
       label="Arch band"
-      title="Learn the way Dubai\u2019s kitchens work."
+      title="Learn the way Dubai’s kitchens work."
       tone="burgundy"
     />
   );
