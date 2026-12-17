@@ -25,3 +25,22 @@ export const hero = {
     { label: "Chef portrait", w: 227, h: 230 },
   ],
 } as const;
+
+/** Curved burgundy band under the hero; the text runs along it. */
+export const archBand = {
+  label: "Made by hand. Every great chef started here. Served with heart.",
+  before: "Made by hand · ",
+  highlight: "Every great chef started here",
+  after: " · Served with heart · ",
+} as const;
+
+/** "A bit about us": a pinned paragraph that fills in letter by letter as you scroll. */
+export const about = {
+  label: "A bit about us",
+  text:
+    "We believe good cooks are made at the stove, not in a classroom. That\u2019s why we keep our groups small " +
+    "and our aprons on, so every student gets real hours on a real station. We teach cooking, baking, coffee " +
+    "and service from scratch, or make good cooks better.",
+  /** Words shown in italic. */
+  emphasis: "cooking, baking, coffee and service",
+} as const;
