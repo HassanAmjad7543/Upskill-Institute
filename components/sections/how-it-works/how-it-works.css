@@ -1,0 +1,880 @@
+/* ===== How it works (scroll-drawn path), from board G; scoped under .hiw ===== */
+.hiw {
+  position: relative;
+  background: #fdf2e8;
+  color: #5a0618;
+  font-family: var(--font-sans);
+  overflow-x: clip;
+}
+.hiw * {
+  box-sizing: border-box;
+}
+.hiw-in {
+  padding: calc(100vw * 110 / 1440) 0 calc(100vw * 110 / 1440);
+}
+.hiw-head {
+  text-align: center;
+  padding: 0 24px;
+  margin-bottom: calc(100vw * 10 / 1440);
+  position: relative;
+  z-index: 4;
+}
+.hiw-label {
+  margin: 0 0 14px;
+  font: 500 max(12px, calc(100vw * 18 / 1440))/1 var(--font-sans);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.hiw-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: max(32px, calc(100vw * 52 / 1440));
+  line-height: 1.04;
+  letter-spacing: -0.5px;
+}
+.hiw-title em {
+  font-weight: 400;
+}
+.hiw .stage {
+  --sw: 100vw;
+  --u: calc(var(--sw) / 1440);
+  position: relative;
+  width: var(--sw);
+  aspect-ratio: 1440/1568;
+  margin: 0 auto;
+}
+.hiw .stage > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.hiw .road {
+  fill: none;
+  stroke-width: 16;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.hiw .road.ghost {
+  stroke: #5a0618;
+  stroke-opacity: 0.22;
+}
+.hiw .road.ink {
+  stroke: #5a0618;
+}
+.hiw .tip {
+  fill: #5a0618;
+  opacity: 0;
+}
+.hiw .blks {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  position: absolute;
+  inset: 0;
+}
+.hiw .blk {
+  --q: 1;
+  --t: calc(var(--u) * 96);
+  position: absolute;
+  width: 0;
+  height: 0;
+}
+.hiw .w {
+  position: absolute;
+  top: 0;
+  translate: 0 -50%;
+  font-family: var(--font-serif);
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: calc(var(--u) * 64);
+  line-height: 0.8;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  color: #5a0618;
+  padding-top: 0.08em;
+}
+.hiw .w1 {
+  right: calc(var(--t) * 0.66);
+}
+.hiw .w2 {
+  left: calc(var(--t) * 0.66);
+}
+.hiw .tile {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: var(--t);
+  height: var(--t);
+  translate: -50% -50%;
+  display: grid;
+  place-items: center;
+  z-index: 2;
+}
+.hiw .tile::before {
+  content: "";
+  position: absolute;
+  inset: -8%;
+  border-radius: 30% 34% 32% 28%;
+  background: #f7e1d0;
+  rotate: -8deg;
+}
+.hiw .tile svg {
+  position: relative;
+  width: 78%;
+  height: 78%;
+  overflow: visible;
+}
+.hiw .pill {
+  position: absolute;
+  top: calc(var(--u) * 26);
+  width: max-content;
+  max-width: calc(var(--u) * 250);
+  padding: calc(var(--u) * 10) calc(var(--u) * 17);
+  border: 1px solid #5a0618;
+  border-radius: 100px;
+  background: #fffaf5;
+  font: 500 max(11px, calc(var(--u) * 12.5))/1.2 var(--font-sans);
+  color: #5a0618;
+  rotate: -5deg;
+  z-index: 3;
+}
+.hiw .pill-r .pill {
+  left: calc(var(--t) * 0.62 + var(--u) * 14);
+}
+.hiw .pill-l .pill {
+  right: calc(var(--t) * 0.62 + var(--u) * 14);
+}
+.hiw .words {
+  display: none;
+  position: absolute;
+  left: 0;
+  translate: -50% 0;
+  font-family: var(--font-serif);
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: calc(var(--u) * 68);
+  line-height: 0.8;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  padding-top: 0.08em;
+}
+.hiw .lay-above .w,
+.hiw .lay-below .w {
+  visibility: hidden;
+}
+.hiw .lay-above .words,
+.hiw .lay-below .words {
+  display: block;
+}
+.hiw .lay-above .words {
+  bottom: calc(var(--t) * 0.62);
+}
+.hiw .lay-below .words {
+  top: calc(var(--t) * 0.62);
+}
+.hiw .lay-above .pill,
+.hiw .lay-below .pill {
+  top: calc(var(--u) * -30);
+}
+.hiw-cta {
+  display: flex;
+  justify-content: center;
+  margin-top: calc(100vw * 20 / 1440);
+  position: relative;
+  z-index: 4;
+}
+.hiw-cta a {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 56px;
+  padding: 0 30px;
+  border-radius: 999px;
+  background: #5a0618;
+  color: #fdf2e8;
+  font: 600 16px var(--font-sans);
+  text-decoration: none;
+}
+.hiw-cta a:hover,
+.hiw-cta a:focus-visible {
+  background: #3d0410;
+}
+.hiw-cta a:focus-visible {
+  outline: 2px solid #5a0618;
+  outline-offset: 3px;
+}
+.hiw.is-live .tile svg {
+  animation: hiw-bob 3.2s ease-in-out infinite;
+}
+@keyframes hiw-bob {
+  0%,
+  100% {
+    transform: rotate(-3deg);
+  }
+  50% {
+    transform: rotate(3deg) translateY(calc(var(--u) * -3));
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hiw.is-live .tile svg {
+    animation: none;
+  }
+}
+.hiw .sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+/* Scroll-scrubbed: JS sets --q (0..1) per step; paused keyframes are seeked with a negative delay. */
+.hiw.is-live .tile {
+  animation: hiw-tPop 1s linear paused both;
+  animation-delay: calc(var(--q) * -1s);
+}
+.hiw.is-live .w1 {
+  animation: hiw-wL 1s linear paused both;
+  animation-delay: calc(var(--q) * -1s);
+}
+.hiw.is-live .w2 {
+  animation: hiw-wR 1s linear paused both;
+  animation-delay: calc(var(--q) * -1s);
+}
+.hiw.is-live .pill {
+  animation: hiw-pPop 1s linear paused both;
+  animation-delay: calc(min(1, max(0, var(--q) * 1.18 - 0.18)) * -1s);
+}
+@keyframes hiw-tPop {
+  0% {
+    scale: 0;
+    opacity: 0;
+  }
+  4% {
+    scale: 0.244;
+    opacity: 0.244;
+  }
+  8% {
+    scale: 0.458;
+    opacity: 0.458;
+  }
+  12% {
+    scale: 0.644;
+    opacity: 0.644;
+  }
+  16% {
+    scale: 0.802;
+    opacity: 0.802;
+  }
+  20% {
+    scale: 0.936;
+    opacity: 0.936;
+  }
+  24% {
+    scale: 1.046;
+    opacity: 1;
+  }
+  28% {
+    scale: 1.135;
+    opacity: 1;
+  }
+  32% {
+    scale: 1.203;
+    opacity: 1;
+  }
+  36% {
+    scale: 1.254;
+    opacity: 1;
+  }
+  40% {
+    scale: 1.288;
+    opacity: 1;
+  }
+  44% {
+    scale: 1.307;
+    opacity: 1;
+  }
+  48% {
+    scale: 1.314;
+    opacity: 1;
+  }
+  52% {
+    scale: 1.309;
+    opacity: 1;
+  }
+  56% {
+    scale: 1.294;
+    opacity: 1;
+  }
+  60% {
+    scale: 1.272;
+    opacity: 1;
+  }
+  64% {
+    scale: 1.244;
+    opacity: 1;
+  }
+  68% {
+    scale: 1.211;
+    opacity: 1;
+  }
+  72% {
+    scale: 1.176;
+    opacity: 1;
+  }
+  76% {
+    scale: 1.139;
+    opacity: 1;
+  }
+  80% {
+    scale: 1.104;
+    opacity: 1;
+  }
+  84% {
+    scale: 1.071;
+    opacity: 1;
+  }
+  88% {
+    scale: 1.043;
+    opacity: 1;
+  }
+  92% {
+    scale: 1.02;
+    opacity: 1;
+  }
+  96% {
+    scale: 1.005;
+    opacity: 1;
+  }
+  100% {
+    scale: 1;
+    opacity: 1;
+  }
+}
+@keyframes hiw-wL {
+  0% {
+    transform: translateX(calc(var(--t) * 0.6 * 1));
+  }
+  4% {
+    transform: translateX(calc(var(--t) * 0.6 * 0.756));
+  }
+  8% {
+    transform: translateX(calc(var(--t) * 0.6 * 0.542));
+  }
+  12% {
+    transform: translateX(calc(var(--t) * 0.6 * 0.356));
+  }
+  16% {
+    transform: translateX(calc(var(--t) * 0.6 * 0.198));
+  }
+  20% {
+    transform: translateX(calc(var(--t) * 0.6 * 0.064));
+  }
+  24% {
+    transform: translateX(calc(var(--t) * 0.6 * -0.046));
+  }
+  28% {
+    transform: translateX(calc(var(--t) * 0.6 * -0.135));
+  }
+  32% {
+    transform: translateX(calc(var(--t) * 0.6 * -0.203));
+  }
+  36% {
+    transform: translateX(calc(var(--t) * 0.6 * -0.254));
+  }
+  40% {
+    transform: translateX(calc(var(--t) * 0.6 * -0.288));
+  }
+  44% {
+    transform: translateX(calc(var(--t) * 0.6 * -0.307));
+  }
+  48% {
+    transform: translateX(calc(var(--t) * 0.6 * -0.314));
+  }
+  52% {
+    transform: translateX(calc(var(--t) * 0.6 * -0.309));
+  }
+  56% {
+    transform: translateX(calc(var(--t) * 0.6 * -0.294));
+  }
+  60% {
+    transform: translateX(calc(var(--t) * 0.6 * -0.272));
+  }
+  64% {
+    transform: translateX(calc(var(--t) * 0.6 * -0.244));
+  }
+  68% {
+    transform: translateX(calc(var(--t) * 0.6 * -0.211));
+  }
+  72% {
+    transform: translateX(calc(var(--t) * 0.6 * -0.176));
+  }
+  76% {
+    transform: translateX(calc(var(--t) * 0.6 * -0.139));
+  }
+  80% {
+    transform: translateX(calc(var(--t) * 0.6 * -0.104));
+  }
+  84% {
+    transform: translateX(calc(var(--t) * 0.6 * -0.071));
+  }
+  88% {
+    transform: translateX(calc(var(--t) * 0.6 * -0.043));
+  }
+  92% {
+    transform: translateX(calc(var(--t) * 0.6 * -0.02));
+  }
+  96% {
+    transform: translateX(calc(var(--t) * 0.6 * -0.005));
+  }
+  100% {
+    transform: translateX(calc(var(--t) * 0.6 * 0));
+  }
+}
+@keyframes hiw-wR {
+  0% {
+    transform: translateX(calc(var(--t) * -0.6 * 1));
+  }
+  4% {
+    transform: translateX(calc(var(--t) * -0.6 * 0.756));
+  }
+  8% {
+    transform: translateX(calc(var(--t) * -0.6 * 0.542));
+  }
+  12% {
+    transform: translateX(calc(var(--t) * -0.6 * 0.356));
+  }
+  16% {
+    transform: translateX(calc(var(--t) * -0.6 * 0.198));
+  }
+  20% {
+    transform: translateX(calc(var(--t) * -0.6 * 0.064));
+  }
+  24% {
+    transform: translateX(calc(var(--t) * -0.6 * -0.046));
+  }
+  28% {
+    transform: translateX(calc(var(--t) * -0.6 * -0.135));
+  }
+  32% {
+    transform: translateX(calc(var(--t) * -0.6 * -0.203));
+  }
+  36% {
+    transform: translateX(calc(var(--t) * -0.6 * -0.254));
+  }
+  40% {
+    transform: translateX(calc(var(--t) * -0.6 * -0.288));
+  }
+  44% {
+    transform: translateX(calc(var(--t) * -0.6 * -0.307));
+  }
+  48% {
+    transform: translateX(calc(var(--t) * -0.6 * -0.314));
+  }
+  52% {
+    transform: translateX(calc(var(--t) * -0.6 * -0.309));
+  }
+  56% {
+    transform: translateX(calc(var(--t) * -0.6 * -0.294));
+  }
+  60% {
+    transform: translateX(calc(var(--t) * -0.6 * -0.272));
+  }
+  64% {
+    transform: translateX(calc(var(--t) * -0.6 * -0.244));
+  }
+  68% {
+    transform: translateX(calc(var(--t) * -0.6 * -0.211));
+  }
+  72% {
+    transform: translateX(calc(var(--t) * -0.6 * -0.176));
+  }
+  76% {
+    transform: translateX(calc(var(--t) * -0.6 * -0.139));
+  }
+  80% {
+    transform: translateX(calc(var(--t) * -0.6 * -0.104));
+  }
+  84% {
+    transform: translateX(calc(var(--t) * -0.6 * -0.071));
+  }
+  88% {
+    transform: translateX(calc(var(--t) * -0.6 * -0.043));
+  }
+  92% {
+    transform: translateX(calc(var(--t) * -0.6 * -0.02));
+  }
+  96% {
+    transform: translateX(calc(var(--t) * -0.6 * -0.005));
+  }
+  100% {
+    transform: translateX(calc(var(--t) * -0.6 * 0));
+  }
+}
+@keyframes hiw-pPop {
+  0% {
+    scale: 0;
+    rotate: -0deg;
+    opacity: 0;
+  }
+  4% {
+    scale: 0.244;
+    rotate: -1.22deg;
+    opacity: 0.244;
+  }
+  8% {
+    scale: 0.458;
+    rotate: -2.29deg;
+    opacity: 0.458;
+  }
+  12% {
+    scale: 0.644;
+    rotate: -3.22deg;
+    opacity: 0.644;
+  }
+  16% {
+    scale: 0.802;
+    rotate: -4.01deg;
+    opacity: 0.802;
+  }
+  20% {
+    scale: 0.936;
+    rotate: -4.68deg;
+    opacity: 0.936;
+  }
+  24% {
+    scale: 1.046;
+    rotate: -5.23deg;
+    opacity: 1;
+  }
+  28% {
+    scale: 1.135;
+    rotate: -5.67deg;
+    opacity: 1;
+  }
+  32% {
+    scale: 1.203;
+    rotate: -6.02deg;
+    opacity: 1;
+  }
+  36% {
+    scale: 1.254;
+    rotate: -6.27deg;
+    opacity: 1;
+  }
+  40% {
+    scale: 1.288;
+    rotate: -6.44deg;
+    opacity: 1;
+  }
+  44% {
+    scale: 1.307;
+    rotate: -6.54deg;
+    opacity: 1;
+  }
+  48% {
+    scale: 1.314;
+    rotate: -6.57deg;
+    opacity: 1;
+  }
+  52% {
+    scale: 1.309;
+    rotate: -6.54deg;
+    opacity: 1;
+  }
+  56% {
+    scale: 1.294;
+    rotate: -6.47deg;
+    opacity: 1;
+  }
+  60% {
+    scale: 1.272;
+    rotate: -6.36deg;
+    opacity: 1;
+  }
+  64% {
+    scale: 1.244;
+    rotate: -6.22deg;
+    opacity: 1;
+  }
+  68% {
+    scale: 1.211;
+    rotate: -6.05deg;
+    opacity: 1;
+  }
+  72% {
+    scale: 1.176;
+    rotate: -5.88deg;
+    opacity: 1;
+  }
+  76% {
+    scale: 1.139;
+    rotate: -5.7deg;
+    opacity: 1;
+  }
+  80% {
+    scale: 1.104;
+    rotate: -5.52deg;
+    opacity: 1;
+  }
+  84% {
+    scale: 1.071;
+    rotate: -5.36deg;
+    opacity: 1;
+  }
+  88% {
+    scale: 1.043;
+    rotate: -5.21deg;
+    opacity: 1;
+  }
+  92% {
+    scale: 1.02;
+    rotate: -5.1deg;
+    opacity: 1;
+  }
+  96% {
+    scale: 1.005;
+    rotate: -5.03deg;
+    opacity: 1;
+  }
+  100% {
+    scale: 1;
+    rotate: -5deg;
+    opacity: 1;
+  }
+}
+@media (max-width: 767px) {
+  .hiw .stage {
+    width: auto;
+    aspect-ratio: auto;
+    margin: 40px 20px 0;
+  }
+  .hiw .stage > svg {
+    display: none;
+  }
+  .hiw .blks {
+    position: static;
+    display: flex;
+    flex-direction: column;
+    gap: 56px;
+  }
+  .hiw .blk {
+    --t: 60px;
+    position: relative;
+    left: auto !important;
+    top: auto !important;
+    width: auto;
+    height: auto;
+    display: grid;
+    grid-template-columns: auto auto auto;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+  }
+  .hiw .w {
+    position: static;
+    translate: none;
+    font-size: 34px;
+  }
+  .hiw .tile {
+    position: relative;
+    translate: none;
+  }
+  .hiw .pill,
+  .hiw .pill-l .pill,
+  .hiw .pill-r .pill {
+    grid-column: 1/-1;
+    position: static;
+    justify-self: center;
+    margin-top: 6px;
+    font-size: 13px;
+    max-width: 280px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hiw.is-live .tile svg {
+    animation: none;
+  }
+}
+/* Hand-drawn icons keep moving a little, like two26's animated icons. */
+.hiw.is-live .tile svg {
+  animation: none;
+}
+.hiw.is-live .dt {
+  animation: hiw-dotHop 1.4s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.hiw.is-live .d2 {
+  animation-delay: 0.18s;
+}
+.hiw.is-live .d3 {
+  animation-delay: 0.36s;
+}
+@keyframes hiw-dotHop {
+  0%,
+  60%,
+  100% {
+    translate: 0 0;
+  }
+  30% {
+    translate: 0 -3px;
+  }
+}
+.hiw.is-live .wv {
+  animation: hiw-wave 1.6s ease-in-out infinite;
+}
+@keyframes hiw-wave {
+  0%,
+  100% {
+    opacity: 0.25;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+.hiw.is-live .stm {
+  animation: hiw-steam 2.4s ease-in-out infinite;
+}
+.hiw.is-live .s2 {
+  animation-delay: 0.5s;
+}
+.hiw.is-live .s3 {
+  animation-delay: 1s;
+}
+@keyframes hiw-steam {
+  0% {
+    opacity: 0;
+    translate: 0 6px;
+  }
+  40% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    translate: 0 -6px;
+  }
+}
+.hiw.is-live .wsk {
+  animation: hiw-whisk 1.8s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: 20% 100%;
+}
+@keyframes hiw-whisk {
+  0%,
+  100% {
+    rotate: -6deg;
+  }
+  50% {
+    rotate: 8deg;
+  }
+}
+.hiw.is-live .sp {
+  animation: hiw-twinkle 2s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.hiw.is-live .sp2 {
+  animation-delay: 0.8s;
+}
+@keyframes hiw-twinkle {
+  0%,
+  100% {
+    scale: 0.6;
+    opacity: 0.4;
+  }
+  50% {
+    scale: 1.15;
+    opacity: 1;
+  }
+}
+.hiw .tile svg {
+  width: 112% !important;
+  height: 112% !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  .hiw.is-live .dt,
+  .hiw.is-live .wv,
+  .hiw.is-live .stm,
+  .hiw.is-live .wsk,
+  .hiw.is-live .sp {
+    animation: none;
+  }
+}
+/* Lottie icons: the peach blob is drawn inside each animation, so the CSS blob is off. */
+.hiw .tile::before {
+  display: none;
+}
+.hiw .tile .lot {
+  position: absolute;
+  inset: -26%;
+  display: block;
+  pointer-events: none;
+}
+.hiw .tile .lot svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+/* two26 scale: the note tucks under the right word, overlapping its lower edge; bigger note text */
+.hiw .blk .pill {
+  max-width: calc(var(--u) * 300);
+  padding: calc(var(--u) * 11) calc(var(--u) * 20);
+  font: 500 calc(var(--u) * 15)/1.25 var(--font-sans);
+  top: calc(var(--t) * 0.27);
+  z-index: 4;
+}
+.hiw .blk.pill-r .pill {
+  left: calc(var(--t) * 0.5);
+  right: auto;
+  transform-origin: 0 0;
+}
+.hiw .blk.pill-l .pill {
+  right: calc(var(--t) * 0.5);
+  left: auto;
+  transform-origin: 100% 0;
+}
+.hiw .w {
+  z-index: 3;
+}
+.hiw.is-live .tile .lot svg {
+  animation: none;
+}
+.hiw .cap {
+  fill: #5a0618;
+}
+.hiw .cap-e {
+  fill-opacity: 0.22;
+  transition: fill-opacity 0.25s;
+}
+.hiw .cap-e.on {
+  fill-opacity: 1;
+}
+/* Bigger icon drawings: a small, even gap between words and icon */
+.hiw .tile .lot {
+  inset: -22%;
+}
+.hiw .w1 {
+  right: calc(var(--t) * 0.7);
+}
+.hiw .w2 {
+  left: calc(var(--t) * 0.7);
+}
+/* Confirm: BATCH sits just above the line (no box behind the words) */
+.hiw .blk:nth-of-type(2) .w2 {
+  margin-top: calc(var(--u) * -40);
+  margin-left: calc(var(--u) * 15);
+}
+/* like two26: the path starts on its dot right under the heading, no empty gap */
+@media (min-width: 768px) {
+  .hiw .stage {
+    margin-top: calc(var(--u) * -114);
+  }
+}
+/* the homepage's own .pill adds letter spacing; the step notes keep normal spacing */
+.hiw .pill {
+  letter-spacing: normal;
+}
