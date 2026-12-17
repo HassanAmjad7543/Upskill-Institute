@@ -1,0 +1,51 @@
+import type { Metadata } from "next";
+import { Caveat, Inter, Old_Standard_TT } from "next/font/google";
+import { Footer } from "@/components/layout/Footer";
+import { Header } from "@/components/layout/Header";
+import { MotionTierProvider } from "@/components/motion/MotionTierProvider";
+import { SmoothScroll } from "@/components/motion/SmoothScroll";
+import { site } from "@/content/site";
+import { getSiteUrl } from "@/lib/site-url";
+import "./globals.css";
+
+const oldStandard = Old_Standard_TT({
+  variable: "--font-old-standard",
+  subsets: ["latin"],
+  weight: ["400", "700"],
+  style: ["normal", "italic"],
+});
+
+const inter = Inter({
+  variable: "--font-inter",
+  subsets: ["latin"],
+});
+
+const caveat = Caveat({
+  variable: "--font-caveat",
+  subsets: ["latin"],
+  weight: ["600"],
+});
+
+export const metadata: Metadata = {
+  metadataBase: new URL(getSiteUrl()),
+  title: {
+    default: `${site.name} | Hands-on culinary courses in Dubai`,
+    template: `%s | ${site.name}`,
+  },
+  description: site.description,
+};
+
+export default function RootLayout({ children }: LayoutProps<"/">) {
+  return (
+    <html lang="en" className={`${oldStandard.variable} ${inter.variable} ${caveat.variable}`}>
+      <body>
+        <MotionTierProvider>
+          <SmoothScroll />
+          <Header />
+          <main id="main">{children}</main>
+          <Footer />
+        </MotionTierProvider>
+      </body>
+    </html>
+  );
+}
