@@ -1,0 +1,20 @@
+/*
+  Design tokens: the one place to change colours, fonts and motion.
+  Brand rule: burgundy 60%, ivory 30%, gold 10%. Never gold text on ivory.
+*/
+:root {
+  --color-burgundy: #5a0618;
+  --color-burgundy-deep: #3d0410;
+  --color-ivory: #fdf2e8;
+  --color-ivory-soft: #f7e4d3;
+  --color-peach: #f3e2d4;
+  --color-gold: #e5b45b;
+  --color-blush: #f2b8a8;
+
+  --ease-pop: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-main: cubic-bezier(0.65, 0.01, 0.05, 0.99);
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  --container-max: 1440px;
+  --gutter: clamp(20px, 3.9vw, 56px);
+}
