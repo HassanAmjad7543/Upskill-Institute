@@ -1,4 +1,6 @@
 import Link from "next/link";
+import type { CSSProperties } from "react";
+import { SplitReveal } from "@/components/motion/SplitReveal";
 import { gallerySection as g } from "@/content/gallery";
 import { GalleryTunnel } from "./GalleryTunnel";
 import "./gallery.css";
@@ -10,13 +12,22 @@ export function GallerySection() {
       <GalleryTunnel />
       <div className="gal-veil" aria-hidden="true" />
       <div className="gal-in">
-        <p className="gal-label">{g.label}</p>
-        <h2 className="gal-title" id="gal-title">
+        <SplitReveal as="p" className="gal-label" by="words">
+          {g.label}
+        </SplitReveal>
+        <SplitReveal as="h2" className="gal-title" id="gal-title" delay={0.1}>
           {g.title.before}
           <em>{g.title.em}</em>
-        </h2>
-        <p className="gal-sub">{g.sub}</p>
-        <Link className="gal-btn" href={g.cta.href}>
+        </SplitReveal>
+        <SplitReveal as="p" className="gal-sub" by="words" delay={0.5}>
+          {g.sub}
+        </SplitReveal>
+        <Link
+          className="gal-btn"
+          href={g.cta.href}
+          data-reveal="fade"
+          style={{ "--rd": "0.9s" } as CSSProperties}
+        >
           {g.cta.label}{" "}
           <svg
             aria-hidden="true"

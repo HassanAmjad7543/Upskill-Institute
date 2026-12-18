@@ -2,6 +2,7 @@
 
 import type { CSSProperties } from "react";
 import { useEffect, useRef, useState } from "react";
+import { SplitReveal } from "@/components/motion/SplitReveal";
 import { coursesSection, featuredCourses } from "@/content/courses";
 import { useMotionTier } from "@/hooks/useMotionTier";
 import "./courses.css";
@@ -105,13 +106,20 @@ export function CoursesSection() {
           <span className="cd-note">{coursesSection.notes.right}</span>
         </div>
         <div>
-          <p className="crs-label">{coursesSection.label}</p>
-          <h2 className="crs-title" id="crs-title">
+          <SplitReveal as="p" className="crs-label" by="words">
+            {coursesSection.label}
+          </SplitReveal>
+          <SplitReveal as="h2" className="crs-title" id="crs-title" delay={0.1}>
             {coursesSection.title.before}
             <em>{coursesSection.title.em}</em>
-          </h2>
+          </SplitReveal>
         </div>
-        <a className="crs-all" href={coursesSection.allCourses.href}>
+        <a
+          className="crs-all"
+          href={coursesSection.allCourses.href}
+          data-reveal="up"
+          style={{ "--rd": "0.4s" } as CSSProperties}
+        >
           {coursesSection.allCourses.label}{" "}
           <svg
             aria-hidden="true"

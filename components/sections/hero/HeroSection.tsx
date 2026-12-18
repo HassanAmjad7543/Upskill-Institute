@@ -63,7 +63,13 @@ export function HeroSection() {
         <PlayBadge />
 
         <div className={styles.sub}>
-          <p className={styles.subText}>{hero.sub}</p>
+          <p className={styles.subText}>
+            {hero.sub.split(" ").map((w, i) => (
+              <span key={i} className={styles.wd} style={{ "--i": i } as CSSProperties}>
+                {w}{" "}
+              </span>
+            ))}
+          </p>
           <div className={styles.ctas}>
             <ButtonLink
               href={whatsappLink(site.whatsappNumber, hero.primaryCta.message)}

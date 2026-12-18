@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+### Added
+
+- Apple-style reveals across the homepage: section headings rise letter by letter (GSAP SplitText via
+  `SplitReveal`), labels and body text word by word, and marked blocks slide in from a side as they scroll
+  into view (`data-reveal` + `RevealOnScroll`). The hero's sub text, buttons and badge animate in CSS at load.
+- How it works heading: "Four steps to your apron."
+
 ### Changed
 
 - Every device now gets the full motion; the "lite" tier for low-end devices and Save-Data is gone.

@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { SplitReveal } from "@/components/motion/SplitReveal";
 import { faqSection as s, faqs } from "@/content/faq";
 import { FaqHat } from "./FaqHat";
 import "./faq.css";
@@ -40,13 +41,15 @@ export function FaqSection() {
   return (
     <section className="fqs" id="faq" aria-labelledby="fqs-title">
       <div className="fqs-left">
-        <p className="fqs-label">{s.label}</p>
-        <h2 className="fqs-title" id="fqs-title">
+        <SplitReveal as="p" className="fqs-label" by="words">
+          {s.label}
+        </SplitReveal>
+        <SplitReveal as="h2" className="fqs-title" id="fqs-title" delay={0.1}>
           {s.title.line1}
           <br /> {s.title.before}
           <em>{s.title.em}</em>
-        </h2>
-        <div className="fqs-ill">
+        </SplitReveal>
+        <div className="fqs-ill" data-reveal="left">
           <FaqHat label={s.illustrationLabel} />
         </div>
       </div>
@@ -57,6 +60,8 @@ export function FaqSection() {
             <div
               key={f.q}
               className={isOpen ? "fqs-item open" : "fqs-item"}
+              data-reveal="up"
+              style={{ "--rd": `${i * 0.08}s` } as CSSProperties}
               ref={(el) => {
                 itemsRef.current[i] = el;
               }}

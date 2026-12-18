@@ -3,6 +3,7 @@
 import type { CSSProperties } from "react";
 import { useEffect, useRef, useSyncExternalStore } from "react";
 import { WhatsAppIcon } from "@/components/illustrations/icons/WhatsAppIcon";
+import { SplitReveal } from "@/components/motion/SplitReveal";
 import { howItWorks, ROAD, ROAD_PHONE, ROAD_PHONE_SIZE, steps } from "@/content/how-it-works";
 import { site } from "@/content/site";
 import { useMotionTier } from "@/hooks/useMotionTier";
@@ -171,12 +172,14 @@ export function HowItWorksSection() {
     <section ref={secRef} className="hiw" id="how-it-works" aria-labelledby="hiw-title">
       <div className="hiw-in">
         <header className="hiw-head">
-          <p className="hiw-label">{howItWorks.label}</p>
-          <h2 className="hiw-title" id="hiw-title">
+          <SplitReveal as="p" className="hiw-label" by="words">
+            {howItWorks.label}
+          </SplitReveal>
+          <SplitReveal as="h2" className="hiw-title" id="hiw-title" delay={0.1}>
             {howItWorks.title.before}
             <em>{howItWorks.title.em}</em>
             {howItWorks.title.after}
-          </h2>
+          </SplitReveal>
         </header>
         <div className="stage">
           <svg className="road-desk" viewBox="0 0 1440 1568" aria-hidden="true">
@@ -224,7 +227,7 @@ export function HowItWorksSection() {
             ))}
           </ol>
         </div>
-        <div className="hiw-cta">
+        <div className="hiw-cta" data-reveal="up">
           <a
             href={whatsappLink(site.whatsappNumber, howItWorks.cta.message)}
             target="_blank"

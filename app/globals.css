@@ -47,3 +47,30 @@
     scroll-behavior: auto !important;
   }
 }
+
+/* Scroll reveals (RevealOnScroll): a block marked data-reveal waits hidden below the fold, then slides in
+   from the side it names. Only once the page's JavaScript runs (data-motion), so nothing hides without it. */
+html[data-motion="full"] [data-reveal]:not([data-shown]) {
+  opacity: 0;
+}
+html[data-motion="full"] [data-reveal][data-shown] {
+  animation: reveal-in 0.9s cubic-bezier(0.22, 1, 0.36, 1) var(--rd, 0s) both;
+}
+[data-reveal="left"] {
+  --rx: -64px;
+}
+[data-reveal="right"] {
+  --rx: 64px;
+}
+[data-reveal="up"] {
+  --ry: 40px;
+}
+[data-reveal="down"] {
+  --ry: -40px;
+}
+@keyframes reveal-in {
+  from {
+    opacity: 0;
+    translate: var(--rx, 0) var(--ry, 0);
+  }
+}

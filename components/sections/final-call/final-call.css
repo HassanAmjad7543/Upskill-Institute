@@ -169,16 +169,6 @@
 .fc-hand {
   font: 600 26px/1.1 var(--font-hand);
 }
-@keyframes fc-up {
-  from {
-    opacity: 0;
-    transform: translateY(28px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
 @keyframes fc-popIn {
   0% {
     opacity: 0;
@@ -188,18 +178,6 @@
     opacity: 1;
     transform: none;
   }
-}
-.fc [data-in] {
-  animation: fc-up 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both;
-}
-.fc [data-in]:nth-child(2) {
-  animation-delay: 0.08s;
-}
-.fc [data-in]:nth-child(3) {
-  animation-delay: 0.16s;
-}
-.fc .fc-wa[data-in] {
-  animation: fc-popIn 0.8s var(--pop) 0.3s both;
 }
 @media (prefers-reduced-motion: reduce) {
   .fc *,

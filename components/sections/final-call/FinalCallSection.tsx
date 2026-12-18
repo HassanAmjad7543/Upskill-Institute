@@ -1,5 +1,6 @@
 "use client";
 
+import { SplitReveal } from "@/components/motion/SplitReveal";
 import type { CSSProperties, FormEvent } from "react";
 import { useEffect, useRef, useState } from "react";
 import { finalCall as c } from "@/content/final-call";
@@ -178,27 +179,33 @@ export function FinalCallSection() {
       aria-labelledby="fca-title"
     >
       <div className="fca-left">
-        <p className="fc-label" data-in>
+        <SplitReveal as="p" className="fc-label" by="words">
           {c.label}
-        </p>
-        <h2 className="fc-title" id="fca-title" data-in>
+        </SplitReveal>
+        <SplitReveal as="h2" className="fc-title" id="fca-title" delay={0.1}>
           {c.title.before}
           <em>{c.title.em}</em>
-        </h2>
-        <p className="fc-body" data-in>
+        </SplitReveal>
+        <SplitReveal as="p" className="fc-body" by="words" delay={0.5}>
           {c.body}
-        </p>
+        </SplitReveal>
         <a
           className="fc-wa"
           href={whatsappLink(site.whatsappNumber, c.whatsappMessage)}
           target="_blank"
           rel="noopener noreferrer"
-          data-in
+          data-reveal="left"
+          style={{ "--rd": "0.8s" } as CSSProperties}
         >
           <Art.WhatsApp />
           <span>{c.whatsappLabel}</span>
         </a>
-        <div className="fca-note fc-hand" aria-hidden="true">
+        <div
+          className="fca-note fc-hand"
+          aria-hidden="true"
+          data-reveal="fade"
+          style={{ "--rd": "1.4s" } as CSSProperties}
+        >
           <Art.NoteArrow />
           <span>
             {c.note.line1}
@@ -209,7 +216,7 @@ export function FinalCallSection() {
         <Art.RoughFilter />
       </div>
 
-      <div className="fca-wrap">
+      <div className="fca-wrap" data-reveal="right" style={{ "--rd": "0.3s" } as CSSProperties}>
         <div className="fca-pal" aria-hidden="true">
           <Art.Pal />
         </div>

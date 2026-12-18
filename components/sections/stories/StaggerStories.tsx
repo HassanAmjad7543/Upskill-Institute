@@ -1,7 +1,7 @@
 "use client";
 
 import { ChevronLeft, ChevronRight } from "lucide-react";
-import { useRef, useState, useSyncExternalStore, type TouchEvent } from "react";
+import { useRef, useState, useSyncExternalStore, type CSSProperties, type TouchEvent } from "react";
 import { stories, storiesSection as s, type Story } from "@/content/stories";
 import { cardPosition, cardTransform, rotate } from "./stagger";
 
@@ -94,7 +94,7 @@ export function StaggerStories() {
           </figure>
         );
       })}
-      <div className="sto-nav">
+      <div className="sto-nav" data-reveal="up" style={{ "--rd": "0.4s" } as CSSProperties}>
         <button type="button" className="sto-arrow" onClick={() => move(-1)} aria-label={s.prev}>
           <ChevronLeft aria-hidden="true" />
         </button>
