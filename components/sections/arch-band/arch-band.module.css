@@ -56,3 +56,17 @@
     display: inline;
   }
 }
+
+/* Phones: show only the middle of the curve (x 290–1156 of the 1440 artboard), so the band
+   and its words read about twice as big, as on the canvas Mobile page. */
+@media (max-width: 640px) {
+  .wrap {
+    margin-top: 12px;
+    height: calc(100vw * 265 / 866);
+  }
+  .band svg {
+    width: calc(100% * 1440 / 866);
+    max-width: none;
+    margin-left: calc(-100% * 290 / 866);
+  }
+}
