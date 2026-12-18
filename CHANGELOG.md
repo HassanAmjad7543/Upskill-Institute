@@ -10,6 +10,8 @@
 
 ### Fixed
 
+- The hero heading and the arch band waited 1–2 s for JavaScript before animating, then flashed. They
+  are CSS animations now and start with the first paint; GSAP and Lenis still drive the rest of the site.
 - Phones froze for seconds after load (hero badge, arch band and heading animation stalled) while How it
   works measured its road; the longest main-thread task at 4x CPU slowdown fell from about 4 s.
 

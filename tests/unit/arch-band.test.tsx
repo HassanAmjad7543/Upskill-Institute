@@ -9,10 +9,8 @@ describe("ArchBandSection", () => {
     expect(screen.getByRole("img", { name: archBand.label })).toBeInTheDocument();
   });
 
-  it("stays fully drawn and unmasked when motion is off", () => {
+  it("reveals the running text with the band as it draws", () => {
     const { container } = render(<ArchBandSection />);
-    const wrap = container.querySelector("#arch-band");
-    expect(wrap).toHaveAttribute("data-state", "static");
-    expect(container.querySelector("g[mask]")).toBeNull();
+    expect(container.querySelector("g[mask='url(#arch-band-mask)']")).not.toBeNull();
   });
 });

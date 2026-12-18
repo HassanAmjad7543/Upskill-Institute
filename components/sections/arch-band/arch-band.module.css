@@ -17,17 +17,19 @@
   overflow: visible;
 }
 
-/* Hidden until it is on screen, then it draws itself in over 1.3s. Without JavaScript it is simply drawn. */
-.wrap[data-state="ready"] .draw {
+/* Draws itself in after the hero heading. Without animation (reduced motion) it is simply drawn. */
+.draw {
   stroke-dasharray: 1 1;
-  stroke-dashoffset: -1px;
+  animation: arch-draw 1.3s cubic-bezier(0.25, 0.46, 0.45, 0.94) 1.2s both;
 }
 
-.wrap[data-state="in"] .draw,
-.wrap[data-state="done"] .draw {
-  stroke-dasharray: 1 1;
-  stroke-dashoffset: 0px;
-  transition: stroke-dashoffset 1.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+@keyframes arch-draw {
+  from {
+    stroke-dashoffset: -1px;
+  }
+  to {
+    stroke-dashoffset: 0px;
+  }
 }
 
 .text {
@@ -40,6 +42,10 @@
   display: none;
 }
 
+:global(html[data-motion="none"]) .draw {
+  animation: none;
+}
+
 :global(html[data-motion="none"]) .run {
   display: none;
 }
@@ -49,6 +55,9 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .draw {
+    animation: none;
+  }
   .run {
     display: none;
   }

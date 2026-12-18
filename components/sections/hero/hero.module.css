@@ -48,6 +48,60 @@
   color: var(--color-burgundy);
 }
 
+/* ---- heading reveal (CSS, starts with the first paint) ----
+   Letters rise out of a soft blur one after another; then each icon pops in with an overshoot
+   and its dotted trail wipes in. */
+.w {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.ch {
+  display: inline-block;
+  animation: hero-letter 0.9s cubic-bezier(0.215, 0.61, 0.355, 1) both;
+  animation-delay: calc(0.1s + var(--i) * 22ms);
+}
+
+.ico[data-hero-ico] {
+  animation: hero-pop 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  animation-delay: calc(1.45s + var(--d) * 0.12s);
+}
+
+.ico[data-hero-trail] {
+  animation: hero-trail 0.6s ease-out both;
+  animation-delay: calc(1.65s + var(--d) * 0.12s);
+}
+
+@keyframes hero-letter {
+  from {
+    opacity: 0;
+    transform: translateY(70%);
+    filter: blur(8px);
+  }
+}
+
+@keyframes hero-pop {
+  from {
+    opacity: 0;
+    transform: scale(0) rotate(-40deg);
+  }
+}
+
+@keyframes hero-trail {
+  from {
+    opacity: 0;
+    clip-path: inset(0 100% 0 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ch,
+  .ico[data-hero-ico],
+  .ico[data-hero-trail] {
+    animation: none;
+  }
+}
+
 .sub {
   position: absolute;
   left: 32px;
@@ -199,6 +253,9 @@
   height: auto;
 }
 
+:global(html[data-motion="none"]) .ch,
+:global(html[data-motion="none"]) .ico[data-hero-ico],
+:global(html[data-motion="none"]) .ico[data-hero-trail],
 :global(html[data-motion="none"]) .playRing,
 :global(html[data-motion="none"]) .marqueeTrack {
   animation: none;

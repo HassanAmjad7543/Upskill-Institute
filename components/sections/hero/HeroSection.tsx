@@ -3,8 +3,9 @@ import { ButtonLink } from "@/components/ui/ButtonLink";
 import { hero } from "@/content/home";
 import { site } from "@/content/site";
 import { whatsappLink } from "@/lib/whatsapp";
-import { HeroHeading } from "./HeroHeading";
+import type { CSSProperties } from "react";
 import { ClocheIcon, CupcakeIcon, PanIcon } from "./HeroIcons";
+import { Letters } from "./Letters";
 import { PhotoMarquee } from "./PhotoMarquee";
 import { PlayBadge } from "./PlayBadge";
 import styles from "./hero.module.css";
@@ -12,33 +13,52 @@ import styles from "./hero.module.css";
 /** Hero from the canvas: the big heading with hand-drawn icons, play badge, CTAs and the photo strip. */
 export function HeroSection() {
   const h = hero.heading;
+  const parts = [
+    h.lineA.before,
+    h.lineA.word,
+    h.lineA.after,
+    h.lineB.word1,
+    h.lineB.middle,
+    h.lineB.word2,
+    h.corner.line1,
+    h.corner.line2,
+  ];
+  // Where each piece's letters start in the stagger.
+  const at = parts.map((_, k) => parts.slice(0, k).join("").length);
+  const label = `${h.lineA.before}${h.lineA.word}${h.lineA.after} ${h.lineB.word1}${h.lineB.middle}${h.lineB.word2} ${h.corner.line1} ${h.corner.line2}`;
+  const d = (n: number) => ({ "--d": n }) as CSSProperties;
   return (
     <section id="top" aria-labelledby="hero-title" className={styles.hero}>
       <div className={styles.wrap}>
         <p className="sr-only">{hero.eyebrow}</p>
-        <HeroHeading className={styles.title}>
-          <span className={styles.line}>
-            {h.lineA.before}
-            <span className={styles.word}>
-              {h.lineA.word}
-              <PanIcon className={styles.ico} />
+        {/* CSS reveal, so it starts with the first paint instead of waiting for JavaScript. */}
+        <h1 id="hero-title" className={styles.title} aria-label={label}>
+          <span aria-hidden="true">
+            <span className={styles.line}>
+              <Letters text={h.lineA.before} from={at[0]} />
+              <span className={styles.word} style={d(0)}>
+                <Letters text={h.lineA.word} from={at[1]} />
+                <PanIcon className={styles.ico} />
+              </span>
+              <Letters text={h.lineA.after} from={at[2]} /> <br />
+              <span className={`${styles.word} ${styles.indent}`} style={d(1)}>
+                <Letters text={h.lineB.word1} from={at[3]} />
+                <CupcakeIcon className={styles.ico} />
+              </span>
+              <Letters text={h.lineB.middle} from={at[4]} />
+              <span className={styles.word} style={d(2)}>
+                <Letters text={h.lineB.word2} from={at[5]} />
+                <ClocheIcon className={styles.ico} />
+              </span>
+            </span>{" "}
+            <span className={styles.corner}>
+              <Letters text={h.corner.line1} from={at[6]} /> <br />
+              <em>
+                <Letters text={h.corner.line2} from={at[7]} />
+              </em>
             </span>
-            {h.lineA.after} <br />
-            <span className={`${styles.word} ${styles.indent}`}>
-              {h.lineB.word1}
-              <CupcakeIcon className={styles.ico} />
-            </span>
-            {h.lineB.middle}
-            <span className={styles.word}>
-              {h.lineB.word2}
-              <ClocheIcon className={styles.ico} />
-            </span>
-          </span>{" "}
-          <span className={styles.corner}>
-            {h.corner.line1} <br />
-            <em>{h.corner.line2}</em>
           </span>
-        </HeroHeading>
+        </h1>
 
         <PlayBadge />
 
