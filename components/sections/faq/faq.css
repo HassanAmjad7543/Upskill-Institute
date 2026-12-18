@@ -173,6 +173,52 @@
     padding: 20px 24px;
   }
 }
+/* Phones, after the reference: the heading stacks "Things / you / might ask." with the sleepy hat
+   beside it, the open question is an outlined pill and its answer an indented card. */
+@media (max-width: 640px) {
+  .fqs {
+    padding: 56px 20px 72px;
+    gap: 28px;
+  }
+  .fqs-left {
+    display: grid;
+    grid-template-columns: 1fr 132px;
+    align-items: end;
+    column-gap: 4px;
+  }
+  .fqs-label {
+    grid-column: 1 / -1;
+    margin-bottom: 12px;
+    font-size: 12px;
+  }
+  .fqs-title {
+    max-width: 200px;
+    font-size: 44px;
+  }
+  .fqs-ill {
+    width: 132px;
+    margin: 0;
+    padding: 0;
+  }
+  .fqs-list {
+    gap: 10px;
+    padding-top: 0;
+  }
+  .fqs-q {
+    font-size: 16px;
+    padding: 16px 22px;
+    border-radius: 30px;
+  }
+  .fqs-a p {
+    width: 88%;
+    max-width: none;
+    margin-top: 10px;
+    padding: 18px 22px;
+    border-radius: 24px;
+    font-size: 15px;
+    line-height: 1.55;
+  }
+}
 /* Save-Data and low-end devices with motion off: the hat sleeps without moving. */
 html[data-motion="none"] .fqs-ill * {
   animation: none !important;

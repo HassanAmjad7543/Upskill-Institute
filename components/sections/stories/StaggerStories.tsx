@@ -1,7 +1,7 @@
 "use client";
 
 import { ChevronLeft, ChevronRight } from "lucide-react";
-import { useState, useSyncExternalStore } from "react";
+import { useRef, useState, useSyncExternalStore, type TouchEvent } from "react";
 import { stories, storiesSection as s, type Story } from "@/content/stories";
 import { cardPosition, cardTransform, rotate } from "./stagger";
 
@@ -25,7 +25,7 @@ type Card = { key: number; story: Story };
  * Click a card or use the arrows to bring a story to the centre.
  */
 export function StaggerStories() {
-  const cardSize = useWide() ? 365 : 290;
+  const cardSize = useWide() ? 365 : 270;
   const [cards, setCards] = useState<{ list: Card[]; next: number }>(() => ({
     list: stories.map((story, key) => ({ key, story })),
     next: stories.length,
@@ -48,8 +48,29 @@ export function StaggerStories() {
     });
   };
 
+  // Phones: a sideways swipe of 40px or more moves one story.
+  const touchX = useRef<number | null>(null);
+  const onTouchStart = (e: TouchEvent<HTMLDivElement>) => {
+    touchX.current = e.touches[0]?.clientX ?? null;
+  };
+  const onTouchEnd = (e: TouchEvent<HTMLDivElement>) => {
+    const start = touchX.current;
+    touchX.current = null;
+    const end = e.changedTouches[0]?.clientX;
+    if (start === null || end === undefined) return;
+    const dx = end - start;
+    if (Math.abs(dx) >= 40) move(dx < 0 ? 1 : -1);
+  };
+
   return (
-    <div className="sto-scope" role="region" aria-roledescription="carousel" aria-label={s.carouselLabel}>
+    <div
+      className="sto-scope"
+      role="region"
+      aria-roledescription="carousel"
+      aria-label={s.carouselLabel}
+      onTouchStart={onTouchStart}
+      onTouchEnd={onTouchEnd}
+    >
       {cards.list.map(({ key, story }, index) => {
         const position = cardPosition(index, cards.list.length);
         const center = position === 0;
@@ -77,6 +98,9 @@ export function StaggerStories() {
         <button type="button" className="sto-arrow" onClick={() => move(-1)} aria-label={s.prev}>
           <ChevronLeft aria-hidden="true" />
         </button>
+        <span className="sto-hint" aria-hidden="true">
+          {s.swipe}
+        </span>
         <button type="button" className="sto-arrow" onClick={() => move(1)} aria-label={s.next}>
           <ChevronRight aria-hidden="true" />
         </button>
