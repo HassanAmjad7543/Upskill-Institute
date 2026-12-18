@@ -1,3 +1,5 @@
+import type { CSSProperties } from "react";
+import { SplitReveal } from "@/components/motion/SplitReveal";
 import { storiesSection as s } from "@/content/stories";
 import { StaggerStories } from "./StaggerStories";
 import "./stories.css";
@@ -8,13 +10,20 @@ export function StoriesSection() {
     <section className="sto" id="stories" aria-labelledby="sto-title">
       <div className="sto-head">
         <div>
-          <p className="sto-label">{s.label}</p>
-          <h2 className="sto-title" id="sto-title">
+          <SplitReveal as="p" className="sto-label" by="words">
+            {s.label}
+          </SplitReveal>
+          <SplitReveal as="h2" className="sto-title" id="sto-title" delay={0.1}>
             {s.title.before}
             <em>{s.title.em}</em>
-          </h2>
+          </SplitReveal>
         </div>
-        <a className="sto-link" href={s.reviewsLink.href}>
+        <a
+          className="sto-link"
+          href={s.reviewsLink.href}
+          data-reveal="up"
+          style={{ "--rd": "0.5s" } as CSSProperties}
+        >
           {s.reviewsLink.label}{" "}
           <svg
             aria-hidden="true"
@@ -31,7 +40,7 @@ export function StoriesSection() {
           </svg>
         </a>
       </div>
-      <div className="sto-stage">
+      <div className="sto-stage" data-reveal="left">
         <StaggerStories />
       </div>
     </section>

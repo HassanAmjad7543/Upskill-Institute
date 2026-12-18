@@ -6,6 +6,8 @@ test("mobile faq stacks the heading beside the sleepy hat", async ({ page }) => 
   await page.goto("/");
   const sec = page.locator("#faq");
   await sec.scrollIntoViewIfNeeded();
+  // Let the hat finish sliding in from the left before measuring.
+  await page.waitForTimeout(1500);
   const title = await sec.locator(".fqs-title").boundingBox();
   const hat = await sec.locator(".fqs-ill").boundingBox();
   // Three lines: "Things / you / might ask."

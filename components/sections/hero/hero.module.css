@@ -72,6 +72,31 @@
   animation-delay: calc(1.65s + var(--d) * 0.12s);
 }
 
+/* Then the sub text rises word by word, the buttons slide in from the left and the badge from the right. */
+.wd {
+  display: inline-block;
+  white-space: pre;
+  animation: hero-letter 0.8s cubic-bezier(0.215, 0.61, 0.355, 1) both;
+  animation-delay: calc(0.9s + var(--i) * 45ms);
+}
+
+.ctas {
+  animation: hero-in 0.9s cubic-bezier(0.22, 1, 0.36, 1) 1.3s both;
+  --hx: -64px;
+}
+
+.playBadge {
+  animation: hero-in 0.9s cubic-bezier(0.22, 1, 0.36, 1) 1.1s both;
+  --hx: 64px;
+}
+
+@keyframes hero-in {
+  from {
+    opacity: 0;
+    translate: var(--hx, 0) 0;
+  }
+}
+
 @keyframes hero-letter {
   from {
     opacity: 0;
@@ -95,6 +120,9 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .wd,
+  .ctas,
+  .playBadge,
   .ch,
   .ico[data-hero-ico],
   .ico[data-hero-trail] {
@@ -253,6 +281,9 @@
   height: auto;
 }
 
+:global(html[data-motion="none"]) .wd,
+:global(html[data-motion="none"]) .ctas,
+:global(html[data-motion="none"]) .playBadge,
 :global(html[data-motion="none"]) .ch,
 :global(html[data-motion="none"]) .ico[data-hero-ico],
 :global(html[data-motion="none"]) .ico[data-hero-trail],

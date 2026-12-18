@@ -179,7 +179,10 @@
 .ftd-word span {
   display: inline-block;
   transform: translateY(105%);
-  transition: transform 1.1s var(--pop);
+  filter: blur(8px);
+  transition:
+    transform 1.1s var(--pop),
+    filter 1.1s ease-out;
   transition-delay: calc(var(--i) * 60ms + 0.35s);
 }
 .ftd-word span.it {
@@ -191,6 +194,7 @@
 }
 .ftd.is-live .ftd-word span {
   transform: none;
+  filter: none;
 }
 @media (prefers-reduced-motion: reduce) {
   .ftd *,

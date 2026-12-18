@@ -1,7 +1,7 @@
 /** How it works: four steps along a road that draws itself as you scroll. */
 export const howItWorks = {
   label: "How it works",
-  title: { before: "From first class to first ", em: "application,", after: " in 4 steps." },
+  title: { before: "Four steps to your ", em: "apron", after: "." },
   cta: { label: "Start step 1 on WhatsApp", message: "Hi! I'd like to start with step 1." },
 } as const;
 

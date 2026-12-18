@@ -98,7 +98,7 @@
 
 .d3 {
   right: calc(100vw * -170 / 1440);
-  bottom: calc(100vw * -78 / 1440);
+  bottom: calc(100vw * -30 / 1440);
   flex-direction: row;
   gap: 0.3em;
   rotate: -5deg;

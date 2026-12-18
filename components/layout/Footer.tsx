@@ -129,7 +129,7 @@ export function Footer() {
   return (
     <footer ref={ref} className="ftd ftdf" id="contact" aria-label="Footer">
       <div className="ftd-top-row">
-        <div className="ftdf-cta">
+        <div className="ftdf-cta" data-reveal="right">
           <p className="ftd-tag">
             <span className="ln">
               <span style={v("--i", 0)}>{f.tagline.line1}</span>
@@ -158,7 +158,12 @@ export function Footer() {
             {site.address.line2}
           </p>
         </div>
-        <nav className="ftd-col" aria-label={f.pagesLabel}>
+        <nav
+          className="ftd-col"
+          aria-label={f.pagesLabel}
+          data-reveal="down"
+          style={{ "--rd": "0.1s" } as CSSProperties}
+        >
           <span className="ftd-k">{f.pagesLabel}</span>
           <ul>
             {f.pages.map((p, i) => (
@@ -168,7 +173,12 @@ export function Footer() {
             ))}
           </ul>
         </nav>
-        <nav className="ftd-col" aria-label={f.followLabel}>
+        <nav
+          className="ftd-col"
+          aria-label={f.followLabel}
+          data-reveal="down"
+          style={{ "--rd": "0.2s" } as CSSProperties}
+        >
           <span className="ftd-k">{f.followLabel}</span>
           <ul>
             {site.socials.map((s, i) => (
@@ -184,7 +194,7 @@ export function Footer() {
             ))}
           </ul>
         </nav>
-        <div>
+        <div data-reveal="left" style={{ "--rd": "0.3s" } as CSSProperties}>
           <nav className="ftd-col" aria-label={f.contactLabel}>
             <span className="ftd-k">{f.contactLabel}</span>
             <ul>
@@ -235,7 +245,7 @@ export function Footer() {
         </div>
         <I.Swoosh />
       </div>
-      <div className="ftd-bot">
+      <div className="ftd-bot" data-reveal="up">
         <span>{f.copyright}</span>
         <span>{site.legal.note}</span>
         <nav aria-label="Legal" className="ftd-legal">
