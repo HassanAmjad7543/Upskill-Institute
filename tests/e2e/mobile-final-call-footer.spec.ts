@@ -29,6 +29,8 @@ test("mobile footer: contact one line each, cup in the contact corner, wordmark 
   await page.goto("/");
   const ft = page.locator("#contact");
   await ft.scrollIntoViewIfNeeded();
+  // Let the footer's icons finish popping in before measuring them.
+  await page.waitForTimeout(2000);
   for (const box of await ft
     .locator("nav[aria-label='Contact'] .ftd-l")
     .evaluateAll((els) => els.map((el) => el.getBoundingClientRect().toJSON() as DOMRect))) {
