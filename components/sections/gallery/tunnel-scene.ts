@@ -15,8 +15,6 @@ export type TunnelOptions = {
   speed: number;
   /** Speed while the pointer is held down: 0 turns the boost off. */
   boost: number;
-  /** Lower-cost rendering for low-end devices: no antialiasing, pixel ratio 1. */
-  lite: boolean;
 };
 
 /** Responsive tunnel size and fade, as in Originkit's useTunnelConfig. */
@@ -76,11 +74,11 @@ export async function startTunnel(
 
   const renderer = new THREE.WebGLRenderer({
     canvas,
-    antialias: !opts.lite,
+    antialias: true,
     alpha: false,
-    powerPreference: opts.lite ? "low-power" : "high-performance",
+    powerPreference: "high-performance",
   });
-  renderer.setPixelRatio(opts.lite ? 1 : Math.min(window.devicePixelRatio || 1, 2));
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
 
   const scene = new THREE.Scene();
   scene.background = new THREE.Color(opts.background);

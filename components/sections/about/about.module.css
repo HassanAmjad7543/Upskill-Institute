@@ -199,11 +199,6 @@
   .d3 .dnote {
     animation-range: contain 95% contain 99%;
   }
-
-  /* Low-end devices: colour only, no per-letter scale and tilt. */
-  :global(html[data-motion="lite"]) .ch {
-    animation-name: about-fill-lite;
-  }
 }
 
 @keyframes about-fill {
@@ -221,15 +216,6 @@
     color: var(--color-burgundy);
     scale: 1;
     rotate: 0deg;
-  }
-}
-
-@keyframes about-fill-lite {
-  from {
-    color: rgb(90 6 24 / 0.16);
-  }
-  to {
-    color: var(--color-burgundy);
   }
 }
 

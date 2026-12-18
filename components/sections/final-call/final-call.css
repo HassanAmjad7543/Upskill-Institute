@@ -711,7 +711,7 @@
 .fc:not(.is-live) * {
   animation-play-state: paused !important;
 }
-/* Motion off (reduced motion, Save-Data, low-end devices): no pops, no typing dots. */
+/* Motion off (the visitor asked for reduced motion): no pops, no typing dots. */
 html[data-motion="none"] .fc *,
 html[data-motion="none"] .fc *::before,
 html[data-motion="none"] .fc *::after {

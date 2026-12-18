@@ -219,7 +219,7 @@
     line-height: 1.55;
   }
 }
-/* Save-Data and low-end devices with motion off: the hat sleeps without moving. */
+/* Motion off (reduced motion): the hat sleeps without moving. */
 html[data-motion="none"] .fqs-ill * {
   animation: none !important;
 }

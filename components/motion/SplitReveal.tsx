@@ -18,8 +18,7 @@ type Props = {
 
 /**
  * Apple-style text reveal: each character or word rises out of a line mask with a soft fade.
- * Screen readers get the whole text (SplitText adds aria-label). On "none" nothing moves;
- * on "lite" words are used instead of characters, and there is no blur.
+ * Screen readers get the whole text (SplitText adds aria-label). On "none" nothing moves.
  */
 export function SplitReveal({
   as: Tag = "div",
@@ -37,20 +36,19 @@ export function SplitReveal({
     () => {
       const el = ref.current;
       if (!el || tier === "none") return;
-      const unit = tier === "lite" ? "words" : by;
 
       SplitText.create(el, {
-        type: unit === "chars" ? "lines,words,chars" : "lines,words",
+        type: by === "chars" ? "lines,words,chars" : "lines,words",
         mask: "lines",
         autoSplit: true,
         onSplit(self) {
-          return gsap.from(unit === "chars" ? self.chars : self.words, {
+          return gsap.from(by === "chars" ? self.chars : self.words, {
             yPercent: 110,
             opacity: 0,
-            filter: tier === "full" ? "blur(6px)" : "none",
+            filter: "blur(6px)",
             duration: 0.9,
             ease: "power3.out",
-            stagger: unit === "chars" ? 0.018 : 0.05,
+            stagger: by === "chars" ? 0.018 : 0.05,
             delay,
             scrollTrigger: onScroll ? { trigger: el, start: "top 85%", once: true } : undefined,
           });

@@ -10,6 +10,10 @@ _Last updated: 2026-12-17_
   Gallery (3D tunnel, three.js loaded lazily) and the `/gallery` page, Student stories, FAQ,
   Final call (variant A, advisor chat) and Footer F.
 
+- Motion: every device gets full motion (lite tier removed, ADR 0002); only "reduce motion" turns it off.
+- Fixed the phone freeze after load: How it works stores its step positions (`at`) instead of measuring
+  the road on load; `tests/e2e/load-jank.spec.ts` guards it (no task of 1 s or more at 4x CPU slowdown).
+
 ## Next
 
 - Menu C (on hold).

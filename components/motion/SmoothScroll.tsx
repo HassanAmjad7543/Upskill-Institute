@@ -7,7 +7,7 @@ import { useMotionTier } from "@/hooks/useMotionTier";
 
 /**
  * Lenis smooth scroll, driven by the GSAP ticker so ScrollTrigger stays in sync.
- * Only on "full" devices; "lite" and "none" keep the browser's native scroll.
+ * Off ("none") when the visitor asked for reduced motion: the browser's native scroll.
  */
 export function SmoothScroll() {
   const tier = useMotionTier();

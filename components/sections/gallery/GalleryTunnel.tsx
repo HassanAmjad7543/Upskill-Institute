@@ -6,7 +6,7 @@ import { useMotionTier } from "@/hooks/useMotionTier";
 
 /**
  * The 3D photo tunnel behind the gallery heading. three.js loads only when the section comes near the screen.
- * Full tier: cruises forward, hold the pointer down to speed up. Lite: same motion at lower rendering cost.
+ * Cruises forward; hold the pointer down to speed up.
  * Motion off: the tunnel is drawn once and stays still. No WebGL: the ivory background stays.
  */
 export function GalleryTunnel() {
@@ -31,7 +31,6 @@ export function GalleryTunnel() {
               ...gallerySection.tunnel,
               speed: still ? 0 : gallerySection.tunnel.speed,
               boost: still ? 0 : gallerySection.tunnel.boost,
-              lite: tier !== "full",
             }),
           )
           .then((s) => {
