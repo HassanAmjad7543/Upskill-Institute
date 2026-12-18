@@ -8,6 +8,8 @@ export const finalCall = {
   whatsappLabel: "Chat on WhatsApp",
   whatsappMessage: "Hi! I'd like to talk to an advisor about your courses.",
   note: { line1: "A real advisor,", line2: "not a bot." },
+  /** Phones: handwritten hint under the course chips, which scroll sideways. */
+  swipe: "swipe →",
   advisor: { name: "Upskill advisor", replies: `Usually replies in ${site.replyMinutes} min` },
   stepWord: "STEP",
   intro: "Prefer not to use WhatsApp? No problem. Three quick taps and an advisor will get back to you.",
