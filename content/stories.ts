@@ -9,6 +9,8 @@ export const storiesSection = {
   carouselLabel: "Student stories",
   prev: "Previous story",
   next: "Next story",
+  /** Handwritten hint between the arrows on phones. */
+  swipe: "swipe",
 } as const;
 
 export type Story = { quote: string; by: string; img: string };

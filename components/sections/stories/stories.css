@@ -189,3 +189,41 @@
 html[data-motion="none"] .sto-card {
   transition: none;
 }
+
+/* Phones: a shorter stage, side cards faded so their cut-off text reads as background,
+   and a handwritten "swipe" between the arrows. */
+.sto-hint {
+  display: none;
+}
+@media (max-width: 639px) {
+  .sto-scope {
+    height: 500px;
+  }
+  .sto-card {
+    top: 46%;
+    padding: 26px;
+  }
+  .sto-card:not(.is-center) {
+    opacity: 0.55;
+  }
+  .sto-by {
+    left: 26px;
+    right: 26px;
+    bottom: 24px;
+    font-size: 13px;
+  }
+  .sto-nav {
+    bottom: 20px;
+    align-items: center;
+    gap: 10px;
+  }
+  .sto-arrow {
+    width: 52px;
+    height: 52px;
+  }
+  .sto-hint {
+    display: block;
+    font: 600 18px/1 var(--font-hand);
+    color: var(--sto-primary);
+  }
+}

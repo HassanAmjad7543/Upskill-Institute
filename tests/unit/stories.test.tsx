@@ -37,4 +37,21 @@ describe("stories section", () => {
     expect(centre()).toBe(before);
     expect(screen.getAllByRole("figure")).toHaveLength(stories.length);
   });
+
+  it("moves one story on a sideways swipe and ignores small drags", () => {
+    render(<StoriesSection />);
+    const region = document.querySelector<HTMLElement>(".sto-scope")!;
+    const centre = () => document.querySelector(".sto-card.is-center .sto-by")?.textContent;
+    const swipe = (from: number, to: number) => {
+      fireEvent.touchStart(region, { touches: [{ clientX: from }] });
+      fireEvent.touchEnd(region, { changedTouches: [{ clientX: to }] });
+    };
+    const before = centre();
+    swipe(200, 180);
+    expect(centre()).toBe(before);
+    swipe(300, 100);
+    expect(centre()).toContain(stories[5].by);
+    swipe(100, 300);
+    expect(centre()).toBe(before);
+  });
 });
