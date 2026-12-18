@@ -7,7 +7,7 @@ import { howItWorks, ROAD, ROAD_PHONE, ROAD_PHONE_SIZE, steps } from "@/content/
 import { site } from "@/content/site";
 import { useMotionTier } from "@/hooks/useMotionTier";
 import { whatsappLink } from "@/lib/whatsapp";
-import { drawProgress, roadFractions, stepProgress } from "./road-math";
+import { drawProgress, stepProgress } from "./road-math";
 import "./how-it-works.css";
 
 const PHONE = "(max-width: 640px)";
@@ -27,7 +27,7 @@ type LottieAnim = {
 /**
  * How it works: the dark road draws itself as you scroll (with a soft lag), and each step's icon tile,
  * words and note pop in with a bounce when the road reaches them; the icon then loops.
- * Lite devices: same drawing, icons show a still frame. Reduced motion: drawn, still, nothing moves.
+ * Reduced motion: drawn, still, nothing moves.
  */
 export function HowItWorksSection() {
   const secRef = useRef<HTMLElement>(null);
@@ -66,7 +66,7 @@ export function HowItWorksSection() {
                 autoplay: false,
                 animationData: data,
               });
-              a.goToAndStop(tier === "full" ? 0 : 30, true);
+              a.goToAndStop(0, true);
               anims[i] = a;
             }),
           );
@@ -97,12 +97,8 @@ export function HowItWorksSection() {
     const startCap = road?.querySelector<SVGCircleElement>(".cap-s") ?? null;
     const endCap = road?.querySelector<SVGCircleElement>(".cap-e") ?? null;
     if (!stage) return;
-    const L = ink.getTotalLength();
-    const at = roadFractions(
-      ink,
-      L,
-      steps.map((s) => (phone ? s.phone : s)),
-    );
+    // Measured once and stored with the steps: measuring on load froze phones for seconds.
+    const at = steps.map((s) => (phone ? s.phone.at : s.at));
     const playing = steps.map(() => false);
 
     ink.style.strokeDasharray = "1 1";
@@ -125,7 +121,7 @@ export function HowItWorksSection() {
         const q = stepProgress(p, at[i]);
         b.style.setProperty("--q", q.toFixed(4));
         const a = animsRef.current[i];
-        if (!a || tier !== "full") return;
+        if (!a) return;
         if (q > 0.3 && !playing[i]) {
           playing[i] = true;
           a.goToAndPlay(0, true);
@@ -205,6 +201,12 @@ export function HowItWorksSection() {
                 key={s.icon}
                 className={`blk pill-${s.side} lay-side ph-${s.phone.x < ROAD_PHONE_SIZE.w / 2 ? "l" : "r"}`}
                 style={{ left: `${s.leftPct}%`, top: `${s.topPct}%`, "--py": s.phone.y } as CSSProperties}
+                data-x={s.x}
+                data-y={s.y}
+                data-at={s.at}
+                data-px={s.phone.x}
+                data-py={s.phone.y}
+                data-at-phone={s.phone.at}
               >
                 <span className="w w1">{s.left}</span>
                 <span className="tile" aria-hidden="true">

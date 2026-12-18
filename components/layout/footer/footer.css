@@ -677,7 +677,7 @@
 .ftdf-wordwrap:has(.ftd-word span:hover) .cl-happy {
   display: inline;
 }
-/* Motion off (reduced motion, Save-Data, low-end devices): everything shows at once and stays still. */
+/* Motion off (reduced motion): everything shows at once and stays still. */
 html[data-motion="none"] .ftd *,
 html[data-motion="none"] .ftd *::after {
   transition: none !important;

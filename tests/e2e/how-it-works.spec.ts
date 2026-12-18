@@ -1,7 +1,6 @@
 import { expect, test } from "@playwright/test";
 
 test("the road draws itself on scroll and the icons load", async ({ page }) => {
-  await page.addInitScript(() => Object.defineProperty(navigator, "hardwareConcurrency", { get: () => 8 }));
   const errors: string[] = [];
   page.on("pageerror", (e) => errors.push(e.message));
   await page.goto("/");

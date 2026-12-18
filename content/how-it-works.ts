@@ -19,8 +19,10 @@ export type Step = {
   y: number;
   leftPct: number;
   topPct: number;
-  /** Phones: the step's point on the phone road (units of ROAD_PHONE_SIZE). */
-  phone: { x: number; y: number };
+  /** Where the step sits along ROAD, 0..1 (closest point on the road, measured once; checked by an e2e test). */
+  at: number;
+  /** Phones: the step's point on the phone road (units of ROAD_PHONE_SIZE) and its place along ROAD_PHONE. */
+  phone: { x: number; y: number; at: number };
 };
 
 export const steps: readonly Step[] = [
@@ -34,7 +36,8 @@ export const steps: readonly Step[] = [
     y: 301,
     leftPct: 78.653,
     topPct: 19.196,
-    phone: { x: 60, y: 80 },
+    at: 0.0698,
+    phone: { x: 60, y: 80, at: 0.1798 },
   },
   {
     left: "Confirm",
@@ -46,7 +49,8 @@ export const steps: readonly Step[] = [
     y: 509.4,
     leftPct: 26.875,
     topPct: 32.487,
-    phone: { x: 330, y: 360 },
+    at: 0.3095,
+    phone: { x: 330, y: 360, at: 0.4867 },
   },
   {
     left: "Train",
@@ -58,7 +62,8 @@ export const steps: readonly Step[] = [
     y: 967,
     leftPct: 62.097,
     topPct: 61.671,
-    phone: { x: 60, y: 640 },
+    at: 0.5071,
+    phone: { x: 60, y: 640, at: 0.7238 },
   },
   {
     left: "Get",
@@ -70,7 +75,8 @@ export const steps: readonly Step[] = [
     y: 1387,
     leftPct: 31.083,
     topPct: 88.457,
-    phone: { x: 330, y: 920 },
+    at: 0.9143,
+    phone: { x: 330, y: 920, at: 0.9532 },
   },
 ];
 

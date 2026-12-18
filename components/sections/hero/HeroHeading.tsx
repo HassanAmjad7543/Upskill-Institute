@@ -6,8 +6,7 @@ import { useMotionTier } from "@/hooks/useMotionTier";
 
 /**
  * Animates the hero heading: Apple-style letters rise out of a soft blur, then the hand-drawn icons
- * pop in with an overshoot and their dotted trails wipe in. "none" shows everything at once;
- * "lite" animates words without blur.
+ * pop in with an overshoot and their dotted trails wipe in. "none" shows everything at once.
  */
 export function HeroHeading({ className, children }: { className?: string; children: ReactNode }) {
   const ref = useRef<HTMLHeadingElement>(null);
@@ -17,19 +16,18 @@ export function HeroHeading({ className, children }: { className?: string; child
     () => {
       const el = ref.current;
       if (!el || tier === "none") return;
-      const full = tier === "full";
-      const split = SplitText.create(el, { type: full ? "words,chars" : "words" });
+      const split = SplitText.create(el, { type: "words,chars" });
       const icons = el.querySelectorAll("[data-hero-ico]");
       const trails = el.querySelectorAll("[data-hero-trail]");
 
       gsap
         .timeline({ defaults: { ease: "power3.out" } })
-        .from(full ? split.chars : split.words, {
-          yPercent: full ? 70 : 40,
+        .from(split.chars, {
+          yPercent: 70,
           opacity: 0,
-          filter: full ? "blur(8px)" : "none",
+          filter: "blur(8px)",
           duration: 0.9,
-          stagger: full ? 0.022 : 0.06,
+          stagger: 0.022,
         })
         .from(
           icons,

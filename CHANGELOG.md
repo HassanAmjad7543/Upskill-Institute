@@ -2,6 +2,17 @@
 
 ## Unreleased
 
+### Changed
+
+- Every device now gets the full motion; the "lite" tier for low-end devices and Save-Data is gone.
+  Reduced motion (the system setting) still turns animation off.
+- How it works stores where each step sits on its road instead of measuring it on load.
+
+### Fixed
+
+- Phones froze for seconds after load (hero badge, arch band and heading animation stalled) while How it
+  works measured its road; the longest main-thread task at 4x CPU slowdown fell from about 4 s.
+
 ### Added
 
 - Project scaffold: Next.js 16 (App Router), TypeScript, Tailwind CSS 4, GSAP, Lenis.

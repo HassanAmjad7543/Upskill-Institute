@@ -48,8 +48,9 @@ docs/                      decisions and project state
 
 ## Motion
 
-The site picks a motion tier per visitor: **full** (everything), **lite** (low-end device or Save-Data:
-no smooth scroll, WebGL or Lottie) or **none** (prefers reduced motion).
+Every device gets the full motion: smooth scroll, WebGL, Lottie and all animations. The only exception is
+**none**, for visitors who turned on "reduce motion" in their system settings: content shows, nothing moves.
+See `docs/decisions/0002-full-motion-on-every-device.md`.
 
 ## Environment
 

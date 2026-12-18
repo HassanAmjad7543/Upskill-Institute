@@ -21,7 +21,7 @@ animations) and still run well on low-end laptops and phones.
 - lottie-web (light build) only for the How it works icons, and Three.js only for the gallery tunnel;
   both load only near their section.
 - A motion tier (`lib/motion-tier.ts`) picks full, lite or none from reduced-motion, Save-Data, memory
-  and CPU cores. Lite turns off smooth scroll, WebGL and Lottie.
+  and CPU cores. Lite turns off smooth scroll, WebGL and Lottie. (Superseded by 0002: the lite tier was removed.)
 - Vitest + Testing Library for unit tests, Playwright for end-to-end tests.
 - All dependencies on their latest releases at the time of setup.
 
