@@ -156,6 +156,8 @@
 .photo {
   display: flex;
   flex: none;
+  width: calc(var(--w) * var(--photo-scale, 1) * 1px);
+  height: calc(var(--h) * var(--photo-scale, 1) * 1px);
   align-items: center;
   justify-content: center;
   padding: 12px;
@@ -218,5 +220,79 @@
     top: auto;
     right: auto;
     margin: 24px 0 0 auto;
+  }
+}
+
+/* Phones: the desktop layout, scaled. The sub text and play badge share a row,
+   the buttons go full width and the photo strip shrinks. */
+@media (max-width: 640px) {
+  .wrap {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    column-gap: 14px;
+    padding: 36px 20px 0;
+  }
+  .title {
+    grid-column: 1 / -1;
+    font-size: clamp(36px, 11.3vw, 48px);
+  }
+  .corner {
+    margin-top: 22px;
+  }
+  .sub {
+    display: contents;
+  }
+  .subText {
+    grid-column: 1;
+    grid-row: 2;
+    max-width: 200px;
+    margin-top: 26px;
+    font-size: 16px;
+    line-height: 1.55;
+  }
+  .playBadge {
+    grid-column: 2;
+    grid-row: 2;
+    width: 124px;
+    height: 124px;
+    margin: 26px 0 0;
+  }
+  .playRingText {
+    font-size: 16px;
+  }
+  .playDot {
+    width: 56px;
+    height: 56px;
+  }
+  .playDot svg {
+    width: 20px;
+    height: 20px;
+  }
+  .ctas {
+    grid-column: 1 / -1;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 24px;
+  }
+  .ctas > a {
+    width: 100%;
+  }
+  .marquee {
+    --photo-scale: 0.55;
+    margin-top: 40px;
+  }
+  .marqueeTrack {
+    margin-left: -12%;
+    animation-duration: 32s;
+  }
+  .marqueeSet {
+    gap: 10px;
+    padding-right: 10px;
+  }
+  .photo {
+    padding: 10px;
+    border-radius: 14px;
+    font-size: 10px;
   }
 }

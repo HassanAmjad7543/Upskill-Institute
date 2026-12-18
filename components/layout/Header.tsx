@@ -28,10 +28,13 @@ export function Header() {
           href={whatsappLink(site.whatsappNumber, hero.primaryCta.message)}
           variant="gold"
           external
-          className="min-h-11 px-5"
+          className={`min-h-11 px-5 ${styles.cta}`}
         >
           <WhatsAppIcon />
-          {hero.primaryCta.label}
+          <span className={styles.ctaLong}>{hero.primaryCta.label}</span>
+          <span className={styles.ctaShort} aria-hidden="true">
+            {hero.primaryCta.short}
+          </span>
         </ButtonLink>
       </div>
     </header>

@@ -19,4 +19,11 @@ describe("Header", () => {
     expect(wa).toHaveAttribute("target", "_blank");
     expect(wa).toHaveAttribute("rel", "noopener noreferrer");
   });
+
+  it("adds a short phone label that screen readers skip", () => {
+    render(<Header />);
+    const wa = screen.getByRole("link", { name: "Chat on WhatsApp" });
+    const short = within(wa).getByText("WhatsApp", { exact: true });
+    expect(short).toHaveAttribute("aria-hidden", "true");
+  });
 });

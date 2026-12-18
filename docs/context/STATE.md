@@ -13,7 +13,7 @@ _Last updated: 2026-12-17_
 ## Next
 
 - Menu C (on hold).
-- Mobile layouts.
+- Mobile layouts, section by section (designs on the canvas's Mobile page). Done: Header and Hero.
 - A server destination for the advisor-chat enquiry (email, CRM or sheet). Until then
   `components/sections/final-call/send-enquiry.ts` opens the enquiry in WhatsApp, ready to send.
 
@@ -23,4 +23,4 @@ _Last updated: 2026-12-17_
 - Real photos for hero and gallery, real Google reviews for stories, FAQ batch times.
 - FAQ answer 1 and How it works step 4 no longer promise jobs.
 - Gallery and stories use placeholder photos, avatars and quotes until real ones (with consent) arrive.
-- Mobile layouts are deferred; desktop is built first.
+- Mobile layouts are in progress (phones up to 640px); Header and Hero are done.
