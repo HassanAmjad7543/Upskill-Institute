@@ -23,6 +23,15 @@
   animation: arch-draw 1.3s cubic-bezier(0.25, 0.46, 0.45, 0.94) 1.2s both;
 }
 
+/* Held below the fold until it scrolls into view (see WAIT_FOR_VIEW), then drawn after a short beat. */
+.wrap[data-wait] .draw {
+  animation-play-state: paused;
+}
+
+.wrap[data-go] .draw {
+  animation-delay: 0.3s;
+}
+
 @keyframes arch-draw {
   from {
     stroke-dashoffset: -1px;

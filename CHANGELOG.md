@@ -10,6 +10,8 @@
 
 ### Fixed
 
+- The arch band finished drawing before visitors scrolled to it (phones and 1440x900 desktops). A tiny inline
+  script holds its draw-in until it is on screen, without waiting for the page's JavaScript.
 - The hero heading and the arch band waited 1–2 s for JavaScript before animating, then flashed. They
   are CSS animations now and start with the first paint; GSAP and Lenis still drive the rest of the site.
 - Phones froze for seconds after load (hero badge, arch band and heading animation stalled) while How it
