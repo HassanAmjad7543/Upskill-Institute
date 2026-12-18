@@ -243,7 +243,7 @@ export function FinalCallSection() {
                 {c.q1}
               </p>
               <div className="fca-act">
-                <div className="fc-chips">
+                <div className="fc-chips fc-courses">
                   {[c.helpChoose, ...c.courses].map((val) => (
                     <button
                       key={val}
@@ -256,6 +256,9 @@ export function FinalCallSection() {
                     </button>
                   ))}
                 </div>
+                <span className="fc-swipe" aria-hidden="true">
+                  {c.swipe}
+                </span>
               </div>
               <p className="fca-bub me">
                 <span>{course}</span>

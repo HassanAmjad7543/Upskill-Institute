@@ -613,6 +613,101 @@
   }
 }
 
+.fc-swipe {
+  display: none;
+}
+/* Phones (variant A on the canvas Mobile page): full-width WhatsApp button with the handwritten note,
+   the chat grows with its content, and the twelve course chips sit in three rows that scroll sideways. */
+@media (max-width: 640px) {
+  .fca {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+    padding: 56px 20px 64px;
+  }
+  .fc-label {
+    margin-bottom: 12px;
+    font-size: 12px;
+  }
+  .fc-title {
+    font-size: 40px;
+  }
+  .fc-body {
+    margin-top: 18px;
+    font-size: 16px;
+  }
+  .fca .fc-wa {
+    width: 100%;
+    justify-content: center;
+    margin-top: 24px;
+    padding: 18px 24px;
+    font-size: 17px;
+  }
+  .fca-note {
+    display: flex;
+    margin: 18px 0 0 34px;
+    font-size: 20px;
+  }
+  .fca-note svg {
+    width: 54px;
+    height: 48px;
+    transform: translateY(-22px);
+  }
+  .fca-wrap {
+    margin-top: 128px;
+  }
+  .fca-pal {
+    right: 6px;
+    top: -118px;
+    width: 150px;
+  }
+  .fca-panel {
+    height: auto;
+  }
+  .fca-head {
+    gap: 10px;
+    padding: 14px 16px;
+  }
+  .fca-prog {
+    padding: 6px 10px;
+    border-radius: 999px;
+    background: #f3e2d4;
+    font-size: 12px;
+    letter-spacing: 0.06em;
+    white-space: nowrap;
+  }
+  .fca-thread {
+    overflow: visible;
+    padding: 16px;
+  }
+  .fca .fc-courses {
+    display: grid;
+    grid-auto-flow: column;
+    grid-template-rows: repeat(3, auto);
+    grid-auto-columns: max-content;
+    gap: 8px;
+    margin: 0 -16px;
+    padding: 2px 16px 6px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    mask-image: linear-gradient(90deg, #000 80%, transparent);
+  }
+  .fca .fc-courses::-webkit-scrollbar {
+    display: none;
+  }
+  .fca .fc-courses .fc-chip {
+    padding: 10px 14px;
+    font-size: 14px;
+    white-space: nowrap;
+  }
+  .fc-swipe {
+    display: block;
+    width: max-content;
+    margin: 6px 0 0 auto;
+    font: 600 18px/1 var(--font-hand);
+    color: #5a0618;
+  }
+}
+
 .fc:not(.is-live) * {
   animation-play-state: paused !important;
 }

@@ -13,7 +13,8 @@ _Last updated: 2026-12-17_
 ## Next
 
 - Menu C (on hold).
-- Mobile layouts, section by section (designs on the canvas's Mobile page). Done: Header, Hero, Arch band, About, Courses, How it works (own phone road, `ROAD_PHONE`), Gallery (unchanged), Student stories (swipe) and FAQ.
+- Mobile layouts, section by section (designs on the canvas's Mobile page). Done: Header, Hero, Arch band, About, Courses, How it works (own phone road, `ROAD_PHONE`), Gallery (unchanged), Student stories (swipe), FAQ, Final call (variant A: course chips in a sideways row) and Footer.
+  Final call mobile variant C (category tiles) is kept on the canvas Mobile page for later; B (course list) was not chosen.
 - A server destination for the advisor-chat enquiry (email, CRM or sheet). Until then
   `components/sections/final-call/send-enquiry.ts` opens the enquiry in WhatsApp, ready to send.
 
@@ -23,4 +24,4 @@ _Last updated: 2026-12-17_
 - Real photos for hero and gallery, real Google reviews for stories, FAQ batch times.
 - FAQ answer 1 and How it works step 4 no longer promise jobs.
 - Gallery and stories use placeholder photos, avatars and quotes until real ones (with consent) arrive.
-- Mobile layouts are in progress (phones up to 640px); Header to FAQ are done; Final call and Footer remain.
+- Mobile layouts are in progress (phones up to 640px); All homepage sections have phone layouts.

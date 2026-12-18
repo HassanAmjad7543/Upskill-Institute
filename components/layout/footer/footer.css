@@ -691,3 +691,56 @@ html[data-motion="none"] .ftd .ftd-word span {
 .ftd {
   line-height: 1.6;
 }
+
+/* Phones (canvas Mobile page): Pages and Follow side by side, Contact full width with one line per link
+   and the cup beside the reply hours, the wordmark fitted, and the bottom row stacked. */
+@media (max-width: 640px) {
+  .ftd {
+    padding: 56px 20px 24px;
+  }
+  .ftd-top-row {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 30px 16px;
+  }
+  .ftd-top-row > :nth-child(4) {
+    position: relative;
+    grid-column: 1 / -1;
+  }
+  .ftd-top-row > :nth-child(4) .ftd-l {
+    white-space: nowrap;
+  }
+  .ico-cup {
+    position: absolute;
+    top: -48px;
+    right: 18px;
+    width: 64px;
+    margin: 0;
+  }
+  .ftdf-wordwrap {
+    margin-top: 118px;
+  }
+  /* Room for the italic "r" to lean out: the fit uses the word's width, so this shrinks it a little. */
+  .ftdf .ftd-word {
+    margin-right: 18px;
+  }
+  .ftd-pal {
+    top: -92px;
+    width: 112px;
+  }
+  .ftd-bot {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  .ftd-legal {
+    display: flex;
+    gap: 18px;
+  }
+  .ftd-bot .ftd-top {
+    justify-self: start;
+  }
+  .ico-croi {
+    right: 20px;
+    bottom: 22px;
+    width: 64px;
+  }
+}
