@@ -10,6 +10,8 @@
 
 ### Fixed
 
+- After a reload the hero heading started, vanished and played again: while the page started up the motion
+  setting was briefly written as "none". It now writes the live value.
 - The arch band finished drawing before visitors scrolled to it (phones and 1440x900 desktops). A tiny inline
   script holds its draw-in until it is on screen, without waiting for the page's JavaScript.
 - The hero heading and the arch band waited 1–2 s for JavaScript before animating, then flashed. They

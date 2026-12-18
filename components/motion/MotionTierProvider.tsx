@@ -21,7 +21,9 @@ export function MotionTierProvider({ children }: { children: ReactNode }) {
   const tier = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
 
   useEffect(() => {
-    document.documentElement.dataset.motion = tier;
+    // The live value, not `tier`: while hydrating, `tier` is the server's "none" for one commit, and
+    // writing that restarted the hero's CSS animations.
+    document.documentElement.dataset.motion = getSnapshot();
   }, [tier]);
 
   return <MotionTierContext value={tier}>{children}</MotionTierContext>;
