@@ -15,8 +15,9 @@ test("mobile hero keeps the desktop layout, scaled to the phone", async ({ page 
   for (const box of await hero
     .locator("[data-hero-ico]")
     .evaluateAll((els) => els.map((el) => el.getBoundingClientRect().toJSON() as DOMRect))) {
-    expect(box.left).toBeGreaterThanOrEqual(0);
-    expect(box.right).toBeLessThanOrEqual(390);
+    // 1px leeway: the icons are rotated, so their boxes land on sub-pixels.
+    expect(box.left).toBeGreaterThanOrEqual(-1);
+    expect(box.right).toBeLessThanOrEqual(391);
   }
 
   // The sub text and the play badge share one row, badge on the right.
