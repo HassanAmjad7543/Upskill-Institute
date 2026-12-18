@@ -1,0 +1,51 @@
+/* Oven thermometer: an outlined tube that fills with gold from the top, with a gold bulb at the bottom. */
+.thermo {
+  display: none;
+}
+
+@media (pointer: fine) {
+  .thermo {
+    position: fixed;
+    top: 16px;
+    right: 8px;
+    bottom: 16px;
+    z-index: 60;
+    display: block;
+    width: 20px;
+    touch-action: none;
+  }
+  .thermo::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 16px;
+    left: 4px;
+    width: 12px;
+    box-sizing: border-box;
+    border: 2px solid var(--color-burgundy);
+    border-radius: 6px;
+    background: #fffaf3;
+  }
+  .thermo-fill {
+    position: absolute;
+    top: 4px;
+    left: 8px;
+    width: 4px;
+    height: calc(100% - 24px);
+    border-radius: 2px;
+    background: var(--color-gold);
+    transform: scaleY(var(--p, 0));
+    transform-origin: top;
+  }
+  .thermo-bulb {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 20px;
+    height: 20px;
+    box-sizing: border-box;
+    border: 2px solid var(--color-burgundy);
+    border-radius: 50%;
+    background: var(--color-gold);
+  }
+}

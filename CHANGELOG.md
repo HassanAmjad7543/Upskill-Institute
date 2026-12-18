@@ -4,6 +4,8 @@
 
 ### Added
 
+- Mouse pointers get a hand-drawn piping bag cursor (a swirl of cream over anything clickable) and an
+  oven-thermometer scrollbar that fills with gold as the page scrolls and can be dragged. Phones keep their own.
 - Apple-style reveals across the homepage: section headings rise letter by letter (GSAP SplitText via
   `SplitReveal`), labels and body text word by word, and marked blocks slide in from a side as they scroll
   into view (`data-reveal` + `RevealOnScroll`). The hero's sub text, buttons and badge animate in CSS at load.

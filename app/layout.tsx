@@ -5,6 +5,7 @@ import { Header } from "@/components/layout/Header";
 import { MotionTierProvider } from "@/components/motion/MotionTierProvider";
 import { RevealOnScroll } from "@/components/motion/RevealOnScroll";
 import { SmoothScroll } from "@/components/motion/SmoothScroll";
+import { ThermoScrollbar } from "@/components/motion/ThermoScrollbar";
 import { site } from "@/content/site";
 import { getSiteUrl } from "@/lib/site-url";
 import "./globals.css";
@@ -43,6 +44,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <MotionTierProvider>
           <SmoothScroll />
           <RevealOnScroll />
+          <ThermoScrollbar />
           <Header />
           <main id="main">{children}</main>
           <Footer />
