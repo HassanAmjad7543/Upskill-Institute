@@ -1,7 +1,7 @@
 "use client";
 
 import type { CSSProperties } from "react";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { coursesSection, featuredCourses } from "@/content/courses";
 import { useMotionTier } from "@/hooks/useMotionTier";
 import "./courses.css";
@@ -14,6 +14,17 @@ export function CoursesSection() {
   const secRef = useRef<HTMLElement>(null);
   const gridRef = useRef<HTMLUListElement>(null);
   const tier = useMotionTier();
+  const [active, setActive] = useState(0);
+
+  // Phones: the dots under the swipe row follow the card in view.
+  const onSwipe = () => {
+    const grid = gridRef.current;
+    const first = grid?.firstElementChild as HTMLElement | null;
+    if (!grid || !first) return;
+    const step = first.offsetWidth + parseFloat(getComputedStyle(grid).columnGap || "0");
+    const atEnd = grid.scrollLeft + grid.clientWidth >= grid.scrollWidth - 2;
+    setActive(atEnd ? featuredCourses.length - 1 : Math.round(grid.scrollLeft / Math.max(1, step)));
+  };
 
   useEffect(() => {
     const sec = secRef.current;
@@ -117,7 +128,7 @@ export function CoursesSection() {
         </a>
       </div>
 
-      <ul ref={gridRef} className="crs-grid">
+      <ul ref={gridRef} className="crs-grid" onScroll={onSwipe}>
         {featuredCourses.map((c, i) => (
           <li key={c.name} className="card" style={{ "--i": i } as CSSProperties}>
             <a href={c.href}>
@@ -140,6 +151,11 @@ export function CoursesSection() {
           </li>
         ))}
       </ul>
+      <div className="crs-dots" aria-hidden="true">
+        {featuredCourses.map((c, i) => (
+          <span key={c.name} className={i === active ? "on" : undefined} />
+        ))}
+      </div>
     </section>
   );
 }

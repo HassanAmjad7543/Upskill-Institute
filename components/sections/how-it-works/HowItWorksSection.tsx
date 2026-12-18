@@ -1,14 +1,22 @@
 "use client";
 
 import type { CSSProperties } from "react";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useSyncExternalStore } from "react";
 import { WhatsAppIcon } from "@/components/illustrations/icons/WhatsAppIcon";
-import { howItWorks, ROAD, steps } from "@/content/how-it-works";
+import { howItWorks, ROAD, ROAD_PHONE, ROAD_PHONE_SIZE, steps } from "@/content/how-it-works";
 import { site } from "@/content/site";
 import { useMotionTier } from "@/hooks/useMotionTier";
 import { whatsappLink } from "@/lib/whatsapp";
 import { drawProgress, roadFractions, stepProgress } from "./road-math";
 import "./how-it-works.css";
+
+const PHONE = "(max-width: 640px)";
+function subscribePhone(cb: () => void) {
+  const mq = window.matchMedia(PHONE);
+  mq.addEventListener("change", cb);
+  return () => mq.removeEventListener("change", cb);
+}
+const isPhone = () => window.matchMedia(PHONE).matches;
 
 type LottieAnim = {
   goToAndPlay: (v: number, isFrame?: boolean) => void;
@@ -24,8 +32,11 @@ type LottieAnim = {
 export function HowItWorksSection() {
   const secRef = useRef<HTMLElement>(null);
   const inkRef = useRef<SVGPathElement>(null);
+  const inkPhoneRef = useRef<SVGPathElement>(null);
   const animsRef = useRef<(LottieAnim | undefined)[]>([]);
   const tier = useMotionTier();
+  // Phones draw their own road; the scroll drawing follows whichever road is shown.
+  const phone = useSyncExternalStore(subscribePhone, isPhone, () => false);
 
   // Lottie icons load only when the section comes near the screen.
   useEffect(() => {
@@ -78,15 +89,20 @@ export function HowItWorksSection() {
   // Scroll-scrubbed road and step pops.
   useEffect(() => {
     const sec = secRef.current;
-    const ink = inkRef.current;
+    const ink = phone ? inkPhoneRef.current : inkRef.current;
     if (!sec || !ink || tier === "none" || typeof ink.getTotalLength !== "function") return;
+    const road = ink.ownerSVGElement;
     const blocks = Array.from(sec.querySelectorAll<HTMLElement>(".blk"));
     const stage = sec.querySelector<HTMLElement>(".stage");
-    const startCap = sec.querySelector<SVGCircleElement>(".cap-s");
-    const endCap = sec.querySelector<SVGCircleElement>(".cap-e");
+    const startCap = road?.querySelector<SVGCircleElement>(".cap-s") ?? null;
+    const endCap = road?.querySelector<SVGCircleElement>(".cap-e") ?? null;
     if (!stage) return;
     const L = ink.getTotalLength();
-    const at = roadFractions(ink, L, steps);
+    const at = roadFractions(
+      ink,
+      L,
+      steps.map((s) => (phone ? s.phone : s)),
+    );
     const playing = steps.map(() => false);
 
     ink.style.strokeDasharray = "1 1";
@@ -153,7 +169,7 @@ export function HowItWorksSection() {
       endCap?.classList.remove("on");
       blocks.forEach((b) => b.style.removeProperty("--q"));
     };
-  }, [tier]);
+  }, [tier, phone]);
 
   return (
     <section ref={secRef} className="hiw" id="how-it-works" aria-labelledby="hiw-title">
@@ -167,18 +183,28 @@ export function HowItWorksSection() {
           </h2>
         </header>
         <div className="stage">
-          <svg viewBox="0 0 1440 1568" aria-hidden="true">
+          <svg className="road-desk" viewBox="0 0 1440 1568" aria-hidden="true">
             <path className="road ghost" d={ROAD} />
             <path ref={inkRef} className="road ink" pathLength={1} d={ROAD} />
             <circle className="cap cap-s" cx="1440.0" cy="123.7" r="15" />
             <circle className="cap cap-e" cx="0.0" cy="1434.0" r="15" />
           </svg>
+          <svg
+            className="road-phone"
+            viewBox={`0 0 ${ROAD_PHONE_SIZE.w} ${ROAD_PHONE_SIZE.h}`}
+            aria-hidden="true"
+          >
+            <path className="road ghost" d={ROAD_PHONE} />
+            <path ref={inkPhoneRef} className="road ink" pathLength={1} d={ROAD_PHONE} />
+            <circle className="cap cap-s" cx="392" cy="10" r="9" />
+            <circle className="cap cap-e" cx="330" cy="1010" r="9" />
+          </svg>
           <ol className="blks">
             {steps.map((s, i) => (
               <li
                 key={s.icon}
-                className={`blk pill-${s.side} lay-side`}
-                style={{ left: `${s.leftPct}%`, top: `${s.topPct}%` } as CSSProperties}
+                className={`blk pill-${s.side} lay-side ph-${s.phone.x < ROAD_PHONE_SIZE.w / 2 ? "l" : "r"}`}
+                style={{ left: `${s.leftPct}%`, top: `${s.topPct}%`, "--py": s.phone.y } as CSSProperties}
               >
                 <span className="w w1">{s.left}</span>
                 <span className="tile" aria-hidden="true">

@@ -44,6 +44,9 @@
   aspect-ratio: 1440/1568;
   margin: 0 auto;
 }
+.hiw .stage > svg.road-phone {
+  display: none;
+}
 .hiw .stage > svg {
   position: absolute;
   inset: 0;
@@ -877,4 +880,133 @@
 /* the homepage's own .pill adds letter spacing; the step notes keep normal spacing */
 .hiw .pill {
   letter-spacing: normal;
+}
+
+/* Phones: the road gets its own drawing (ROAD_PHONE, 390 x 1060) that swings across the screen.
+   Steps sit left and right in turn: icon on the road, words in two lines, note below. */
+@media (max-width: 640px) {
+  .hiw .stage {
+    --m: calc(100vw / 390);
+    width: 100vw;
+    aspect-ratio: 390 / 1060;
+    margin: 0;
+  }
+  .hiw .stage > svg.road-desk {
+    display: none;
+  }
+  .hiw .stage > svg.road-phone {
+    display: block;
+  }
+  .hiw .road {
+    stroke-width: 9;
+  }
+  .hiw .blks {
+    position: absolute;
+    inset: 0;
+    display: block;
+  }
+  .hiw .blk {
+    --t: 68px;
+    position: absolute;
+    left: 0 !important;
+    right: 0;
+    top: calc(var(--py) * var(--m)) !important;
+    width: auto;
+    height: auto;
+    display: grid;
+    grid-template-columns: var(--t) 1fr;
+    grid-template-rows: auto auto auto;
+    column-gap: 16px;
+    align-items: start;
+    justify-content: stretch;
+    padding: 0 20px 0 calc(60 * var(--m) - var(--t) / 2);
+    translate: 0 calc(var(--t) / -2);
+  }
+  .hiw .blk.ph-r {
+    grid-template-columns: 1fr var(--t);
+    padding: 0 calc(60 * var(--m) - var(--t) / 2) 0 20px;
+    text-align: right;
+  }
+  .hiw .tile {
+    grid-column: 1;
+    grid-row: 1 / 4;
+    position: relative;
+    translate: none;
+  }
+  .hiw .ph-r .tile {
+    grid-column: 2;
+  }
+  .hiw .w {
+    grid-column: 1;
+    position: static;
+    translate: none;
+    font-size: 30px;
+    line-height: 0.9;
+  }
+  .hiw .ph-l .w {
+    grid-column: 2;
+  }
+  .hiw .w1 {
+    grid-row: 1;
+    padding-top: 6px;
+  }
+  .hiw .w2 {
+    grid-row: 2;
+    margin-top: 2px;
+  }
+  .hiw .words {
+    display: none;
+  }
+  /* Keep the Lottie drawing inside its 68px tile so it doesn't touch the words. */
+  .hiw .tile .lot {
+    inset: -6%;
+  }
+  .hiw .pill,
+  .hiw .pill-l .pill,
+  .hiw .pill-r .pill {
+    grid-row: 3;
+    grid-column: 2;
+    position: static;
+    justify-self: start;
+    max-width: 250px;
+    margin-top: 12px;
+    padding: 9px 14px;
+    border-radius: 18px;
+    font-size: 13px;
+    line-height: 1.35;
+    text-align: left;
+    rotate: -2deg;
+  }
+  .hiw .ph-r .pill,
+  .hiw .ph-r.pill-l .pill,
+  .hiw .ph-r.pill-r .pill {
+    grid-column: 1;
+    justify-self: end;
+    text-align: right;
+    rotate: 2deg;
+  }
+  /* Words rise in instead of sliding out from the icon. */
+  .hiw.is-live .w1,
+  .hiw.is-live .w2 {
+    animation-name: hiw-wRise;
+  }
+  .hiw-cta {
+    margin-top: 16px;
+    padding: 0 20px;
+  }
+  .hiw-cta a {
+    width: 100%;
+    justify-content: center;
+  }
+}
+@keyframes hiw-wRise {
+  0% {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  45%,
+  100% {
+    opacity: 1;
+    transform: none;
+  }
 }

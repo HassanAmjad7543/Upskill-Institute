@@ -6,7 +6,8 @@ test("the road draws itself on scroll and the icons load", async ({ page }) => {
   page.on("pageerror", (e) => errors.push(e.message));
   await page.goto("/");
   await page.locator("#how-it-works").scrollIntoViewIfNeeded();
-  const ink = page.locator("#how-it-works .road.ink");
+  // Desktop and phones each have their own road; check the one on screen.
+  const ink = page.locator("#how-it-works .road.ink").filter({ visible: true });
   const offsetAt = () => ink.evaluate((el) => parseFloat(getComputedStyle(el).strokeDashoffset) || 0);
   await expect.poll(offsetAt, { timeout: 5000 }).toBeGreaterThan(0);
   const before = await offsetAt();
