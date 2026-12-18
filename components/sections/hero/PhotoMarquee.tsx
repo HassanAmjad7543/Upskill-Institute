@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import { hero } from "@/content/home";
 import styles from "./hero.module.css";
 
@@ -5,7 +6,7 @@ function PhotoSet({ hidden }: { hidden?: boolean }) {
   return (
     <div className={styles.marqueeSet} aria-hidden={hidden || undefined}>
       {hero.photos.map((p) => (
-        <div key={p.label} className={styles.photo} style={{ width: p.w, height: p.h }}>
+        <div key={p.label} className={styles.photo} style={{ "--w": p.w, "--h": p.h } as CSSProperties}>
           {p.label}
         </div>
       ))}

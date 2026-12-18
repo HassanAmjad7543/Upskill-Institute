@@ -45,11 +45,41 @@
   transform: scaleX(1);
 }
 
+.ctaShort {
+  display: none;
+}
+
 @media (max-width: 900px) {
   .row {
     padding: 6px 20px;
   }
   .nav {
     display: none;
+  }
+}
+
+/* Phones: smaller logo, and the header button shows just "WhatsApp". */
+@media (max-width: 640px) {
+  .row {
+    padding: 8px 20px;
+  }
+  .row img {
+    width: auto;
+    height: 46px;
+  }
+  .cta {
+    padding-inline: 16px;
+    font-size: 13px;
+  }
+  .ctaLong {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .ctaShort {
+    display: inline;
   }
 }

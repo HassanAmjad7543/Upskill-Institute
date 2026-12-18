@@ -8,7 +8,12 @@ export const hero = {
     corner: { line1: "the way Dubai’s", line2: "kitchens work." },
   },
   sub: "Hands-on cooking, pastry, coffee and service courses. Small groups, real kitchen.",
-  primaryCta: { label: "Chat on WhatsApp", message: "Hi! I'd like to know more about your courses." },
+  primaryCta: {
+    label: "Chat on WhatsApp",
+    /** Shown in the header on phones; the full label stays the link's name for screen readers. */
+    short: "WhatsApp",
+    message: "Hi! I'd like to know more about your courses.",
+  },
   secondaryCta: { label: "Explore courses", href: "#courses" },
   video: {
     label: "Watch a day in our training kitchen",
