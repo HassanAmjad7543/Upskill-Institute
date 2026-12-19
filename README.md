@@ -54,4 +54,6 @@ See `docs/decisions/0002-full-motion-on-every-device.md`.
 
 ## Environment
 
-Only `NEXT_PUBLIC_SITE_URL` (see `.env.example`). This repository is public: never commit keys or tokens.
+Only `NEXT_PUBLIC_SITE_URL` (see `.env.example`). If it is unset on Vercel, the production domain Vercel
+provides (`VERCEL_PROJECT_PRODUCTION_URL`) is used for the sitemap, robots and link-preview image. This
+repository is public: never commit keys or tokens.

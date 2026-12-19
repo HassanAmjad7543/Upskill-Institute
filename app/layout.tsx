@@ -35,6 +35,14 @@ export const metadata: Metadata = {
     template: `%s | ${site.name}`,
   },
   description: site.description,
+  // The image itself is app/opengraph-image.png (canvas "OG image", variant B).
+  openGraph: {
+    type: "website",
+    siteName: site.name,
+    title: `${site.name} | Hands-on culinary courses in Dubai`,
+    description: site.description,
+  },
+  twitter: { card: "summary_large_image" },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

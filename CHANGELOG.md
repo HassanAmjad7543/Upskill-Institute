@@ -4,6 +4,8 @@
 
 ### Added
 
+- Link preview image (Open Graph and X): logo, one line about the courses and the burgundy arch band,
+  1200x630, with alt text, title and description tags.
 - Loading screen: the logo plates itself up (cloche, letters, star, swoosh), then a gold swoosh sweeps the
   screen away (~4s). CSS only, once per tab session, never with reduced motion; the hero and arch band start
   after it.
@@ -16,6 +18,8 @@
 
 ### Changed
 
+- The site URL falls back to Vercel's production domain when `NEXT_PUBLIC_SITE_URL` is unset, so the
+  sitemap, robots and preview image no longer point at localhost in production.
 - White theme: white page and black text across the site; burgundy is kept for focus (section labels,
   italic accent words, buttons, illustrations). Animations unchanged. See ADR 0003.
 - Every device now gets the full motion; the "lite" tier for low-end devices and Save-Data is gone.
