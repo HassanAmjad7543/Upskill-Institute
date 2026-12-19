@@ -1,0 +1,187 @@
+/* Loading screen (Loader.tsx), canvas variant A2. Timeline: plate-up 0–2.9s, gold sweep 3.05–3.95s. */
+:root {
+  --intro: 0s;
+}
+/* Anything that plays on load (hero, arch band) adds --intro to its delay, so it starts as the sweep clears. */
+html:not([data-loader="skip"]) {
+  --intro: 3.3s;
+}
+
+.ldr {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  pointer-events: none;
+  animation: ldr-done 0s linear 4s forwards;
+}
+html[data-loader="skip"] .ldr {
+  display: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ldr {
+    display: none;
+  }
+}
+
+.ldr-pane {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-paper);
+  clip-path: inset(0 0 0 0);
+  animation: ldr-wipe 0.9s var(--ease-main) 3.05s forwards;
+}
+.ldr-sweep {
+  position: absolute;
+  top: -10%;
+  bottom: -10%;
+  /* Starts far enough left that its skewed top edge stays off tall phone screens. */
+  left: calc(-30% - 40vh);
+  width: 26%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--color-gold) 35%,
+    #d4a251 65%,
+    var(--color-burgundy) 66%,
+    var(--color-burgundy) 70%,
+    transparent 71%
+  );
+  transform: skewX(-14deg);
+  animation: ldr-sweep 0.9s var(--ease-main) 3.05s forwards;
+}
+
+.ldr-logo svg {
+  display: block;
+  width: min(520px, 78vw);
+  height: auto;
+  overflow: visible;
+}
+.ldr-hint {
+  margin: 34px 0 0;
+  font: 600 28px var(--font-hand);
+  color: var(--color-burgundy);
+  animation: ldr-fadeup 0.5s ease-out 2.6s both;
+}
+
+.ldr #cloche,
+.ldr #cloche *,
+.ldr #star,
+.ldr [id^="letter-"],
+.ldr #gold-swoosh,
+.ldr #institute-wordmark,
+.ldr #gold-side-bars rect {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.ldr #cloche {
+  animation: ldr-drop 0.8s var(--ease-pop) both;
+}
+.ldr #steam-left,
+.ldr #steam-right {
+  animation: ldr-steam 1.4s ease-out 0.7s both;
+}
+.ldr #steam-right {
+  animation-delay: 0.85s;
+}
+.ldr [id^="letter-"] {
+  animation: ldr-pop 0.55s var(--ease-pop) both;
+}
+.ldr #letter-P {
+  animation-delay: 0.83s;
+}
+.ldr #letter-U {
+  animation-delay: 0.75s;
+}
+.ldr #letter-S {
+  animation-delay: 0.91s;
+}
+.ldr #letter-K {
+  animation-delay: 0.99s;
+}
+.ldr #letter-I {
+  animation-delay: 1.07s;
+}
+.ldr #letter-L1 {
+  animation-delay: 1.15s;
+}
+.ldr #letter-L2 {
+  animation-delay: 1.23s;
+}
+.ldr #star {
+  animation: ldr-star 0.9s var(--ease-pop) 1.45s both;
+}
+.ldr #gold-swoosh {
+  animation: ldr-draw 0.7s var(--ease-main) 2.05s both;
+}
+.ldr #gold-side-bars rect {
+  animation: ldr-bar 0.5s ease-out 2.45s both;
+}
+.ldr #institute-wordmark {
+  animation: ldr-fadeup 0.6s ease-out 2.4s both;
+}
+
+@keyframes ldr-drop {
+  from {
+    opacity: 0;
+    transform: translateY(-260px) rotate(-12deg);
+  }
+}
+@keyframes ldr-steam {
+  from {
+    opacity: 0;
+    transform: translateY(30px) scaleY(0.4);
+  }
+  60% {
+    opacity: 1;
+  }
+}
+@keyframes ldr-pop {
+  from {
+    opacity: 0;
+    transform: translateY(60px) scale(0.6);
+  }
+}
+@keyframes ldr-star {
+  from {
+    opacity: 0;
+    transform: scale(0) rotate(-140deg);
+  }
+}
+@keyframes ldr-draw {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+@keyframes ldr-bar {
+  from {
+    transform: scaleX(0);
+  }
+}
+@keyframes ldr-fadeup {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+@keyframes ldr-wipe {
+  to {
+    clip-path: inset(0 0 0 100%);
+  }
+}
+@keyframes ldr-sweep {
+  to {
+    left: 112%;
+  }
+}
+@keyframes ldr-done {
+  to {
+    visibility: hidden;
+  }
+}

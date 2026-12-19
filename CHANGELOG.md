@@ -4,8 +4,11 @@
 
 ### Added
 
-- Mouse pointers get a hand-drawn piping bag cursor (a swirl of cream over anything clickable) and an
-  oven-thermometer scrollbar that fills with gold as the page scrolls and can be dragged. Phones keep their own.
+- Loading screen: the logo plates itself up (cloche, letters, star, swoosh), then a gold swoosh sweeps the
+  screen away (~4s). CSS only, once per tab session, never with reduced motion; the hero and arch band start
+  after it.
+- Mouse pointers get a hand-drawn piping bag cursor (a swirl of cream over anything clickable) and a slim
+  burgundy scrollbar (gold on hover) on the page and every scrolling box. Phones keep their own.
 - Apple-style reveals across the homepage: section headings rise letter by letter (GSAP SplitText via
   `SplitReveal`), labels and body text word by word, and marked blocks slide in from a side as they scroll
   into view (`data-reveal` + `RevealOnScroll`). The hero's sub text, buttons and badge animate in CSS at load.
