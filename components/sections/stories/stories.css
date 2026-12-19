@@ -1,8 +1,8 @@
 /* Student stories, ported from the approved canvas (StaggerTestimonials in brand colours). */
 .sto {
   position: relative;
-  background: #fdf2e8;
-  color: #5a0618;
+  background: #ffffff;
+  color: var(--color-ink);
   padding: 110px 0 90px;
 }
 .sto-head {

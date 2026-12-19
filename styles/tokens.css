@@ -1,11 +1,15 @@
 /*
   Design tokens: the one place to change colours, fonts and motion.
-  Brand rule: burgundy 60%, ivory 30%, gold 10%. Never gold text on ivory.
+  Brand rule: white page, ink text, burgundy for focus (labels, accent words, buttons, art), gold 10%.
+  Never gold text on white. Ivory stays for text on burgundy.
 */
 :root {
   --color-burgundy: #5a0618;
   --color-burgundy-deep: #3d0410;
   --color-ivory: #fdf2e8;
+  --color-paper: #ffffff;
+  --color-ink: #141414;
+  --color-ink-soft: #4a4a4a;
   --color-ivory-soft: #f7e4d3;
   --color-peach: #f3e2d4;
   --color-gold: #e5b45b;

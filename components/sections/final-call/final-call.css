@@ -193,8 +193,8 @@
   grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
   gap: 72px;
   padding: 110px 56px;
-  background: #fdf2e8;
-  color: #5a0618;
+  background: #ffffff;
+  color: var(--color-ink);
 }
 .fca-left {
   display: flex;
@@ -211,7 +211,7 @@
   display: flex;
   align-items: flex-start;
   gap: 6px;
-  color: #5a0618;
+  color: var(--color-ink);
 }
 .fca-note svg {
   width: 74px;
@@ -358,7 +358,7 @@
   height: 720px;
   border: 1.5px solid #5a0618;
   border-radius: 36px;
-  background: #fffaf5;
+  background: #ffffff;
   overflow: hidden;
 }
 .fca-head {
@@ -541,12 +541,12 @@
   padding: 22px;
   border: 1.5px solid #5a0618;
   border-radius: 26px;
-  background: #fdf2e8;
+  background: #ffffff;
 }
 .fca-form .fc-field input {
   border: 1.5px solid rgba(90, 6, 24, 0.35);
-  background: #fffaf5;
-  color: #5a0618;
+  background: #ffffff;
+  color: var(--color-ink);
 }
 .fca .fc-send {
   align-self: flex-start;

@@ -10,6 +10,8 @@
   --color-peach: var(--color-peach);
   --color-gold: var(--color-gold);
   --color-blush: var(--color-blush);
+  --color-paper: var(--color-paper);
+  --color-ink: var(--color-ink);
 
   --font-serif: var(--font-old-standard), "Times New Roman", serif;
   --font-sans: var(--font-inter), system-ui, sans-serif;
@@ -21,8 +23,8 @@
 
 @layer base {
   html {
-    background: var(--color-ivory);
-    color: var(--color-burgundy);
+    background: var(--color-paper);
+    color: var(--color-ink);
   }
 
   body {
@@ -34,6 +36,19 @@
     outline: 3px solid var(--color-gold);
     outline-offset: 3px;
   }
+}
+
+/* White theme: text is ink; burgundy marks what to focus on (section labels, italic accent words). */
+h1 em,
+h2 em,
+.ftd-tag em,
+.gp-label,
+.sto-label,
+.fc-label,
+.gal-label,
+.hiw-label,
+.fqs-label {
+  color: var(--color-burgundy);
 }
 
 /* With reduced motion, nothing moves; content is always shown. */

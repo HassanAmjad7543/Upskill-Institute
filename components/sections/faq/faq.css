@@ -4,8 +4,8 @@
   grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
   gap: 48px;
   padding: 110px 48px 110px 56px;
-  background: #fdf2e8;
-  color: #5a0618;
+  background: #ffffff;
+  color: var(--color-ink);
   font-family: var(--font-sans);
 }
 .fqs * {
@@ -58,7 +58,7 @@
   border: 1.5px solid transparent;
   border-radius: 44px;
   background: #f3e2d4;
-  color: #5a0618;
+  color: var(--color-ink);
   font: 500 19px/1.3 var(--font-sans);
   cursor: pointer;
   transition:
@@ -92,7 +92,7 @@
   padding: 24px 32px;
   border-radius: 32px;
   border: 1.5px solid rgba(90, 6, 24, 0.35);
-  background: #fffaf5;
+  background: #ffffff;
   font: 400 18px/1.5 var(--font-sans);
   opacity: 0;
   transform: translateY(10px);

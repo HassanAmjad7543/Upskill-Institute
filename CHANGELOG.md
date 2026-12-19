@@ -13,6 +13,8 @@
 
 ### Changed
 
+- White theme: white page and black text across the site; burgundy is kept for focus (section labels,
+  italic accent words, buttons, illustrations). Animations unchanged. See ADR 0003.
 - Every device now gets the full motion; the "lite" tier for low-end devices and Save-Data is gone.
   Reduced motion (the system setting) still turns animation off.
 - How it works stores where each step sits on its road instead of measuring it on load.

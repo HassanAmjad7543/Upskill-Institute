@@ -13,7 +13,7 @@ export function SectionPlaceholder({ id, label, title, tone = "ivory" }: Props) 
       id={id}
       aria-labelledby={`${id}-title`}
       data-placeholder
-      className={dark ? "bg-burgundy text-ivory" : "bg-ivory text-burgundy"}
+      className={dark ? "bg-burgundy text-ivory" : "bg-paper text-ink"}
     >
       <Container className="py-28">
         <p className={`text-sm font-semibold tracking-[0.14em] uppercase ${dark ? "text-gold" : ""}`}>

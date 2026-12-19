@@ -64,7 +64,7 @@ export function ButtonChat() {
       <g filter="url(#ftd-rough)">
         <path
           d="M20 5C11.7 5 5 10.9 5 18.2c0 2.9.9 5.6 2.6 7.8L6 34l7.6-2.2c1.9 1 4.1 1.5 6.4 1.5 8.3 0 15-5.9 15-13.2S28.3 5 20 5z"
-          fill="#FDF2E8"
+          fill="#FFFFFF"
           stroke="#5A0618"
           strokeWidth="2.6"
           strokeLinejoin="round"
@@ -111,7 +111,7 @@ export function Courses() {
         width="10"
         height="6"
         rx="1.5"
-        fill="#FDF2E8"
+        fill="#FFFFFF"
         stroke="#5A0618"
         strokeWidth="1.8"
         strokeLinecap="round"
@@ -174,7 +174,7 @@ export function Gallery() {
         width="18"
         height="13"
         rx="3"
-        fill="#FDF2E8"
+        fill="#FFFFFF"
         stroke="#5A0618"
         strokeWidth="1.8"
         strokeLinecap="round"
@@ -199,7 +199,7 @@ export function Stories() {
     <svg viewBox="0 0 24 24">
       <path
         d="M4 6.2Q4 4 6.2 4h11.6Q20 4 20 6.2v7.6q0 2.2-2.2 2.2H11l-4 3.5V16h-.8Q4 16 4 13.8z"
-        fill="#FDF2E8"
+        fill="#FFFFFF"
         stroke="#5A0618"
         strokeWidth="1.8"
         strokeLinecap="round"
@@ -251,7 +251,7 @@ export function Instagram() {
         width="16"
         height="16"
         rx="5"
-        fill="#FDF2E8"
+        fill="#FFFFFF"
         stroke="#5A0618"
         strokeWidth="1.8"
         strokeLinecap="round"
@@ -339,7 +339,7 @@ export function YouTube() {
       />
       <path
         d="M10.4 9.6v4.8l4-2.4z"
-        fill="#FDF2E8"
+        fill="#FFFFFF"
         stroke="#5A0618"
         strokeWidth="1.8"
         strokeLinecap="round"
@@ -373,7 +373,7 @@ export function Visit() {
     <svg viewBox="0 0 24 24">
       <path
         d="M4 20V9.5L12 4l8 5.5V20z"
-        fill="#FDF2E8"
+        fill="#FFFFFF"
         stroke="#5A0618"
         strokeWidth="1.8"
         strokeLinecap="round"
@@ -418,7 +418,7 @@ export function Map() {
         cx="12"
         cy="10"
         r="2.4"
-        fill="#FDF2E8"
+        fill="#FFFFFF"
         stroke="#5A0618"
         strokeWidth="1.8"
         strokeLinecap="round"
@@ -472,7 +472,7 @@ export function Cup() {
         />
         <path
           d="M22 42 H74 V64 C74 80 62 88 48 88 C34 88 22 80 22 64 Z"
-          fill="#FDF2E8"
+          fill="#FFFFFF"
           stroke="#5A0618"
           strokeWidth="4"
           strokeLinecap="round"
@@ -527,7 +527,7 @@ export function Cloche() {
           <path className="s1" d="M150 46 C140 34 158 24 148 10" />
           <path className="s2" d="M172 58 C162 44 182 36 172 22" />
         </g>
-        <ellipse cx="110" cy="174" rx="102" ry="10" fill="#FDF2E8" stroke="#5A0618" strokeWidth="5" />
+        <ellipse cx="110" cy="174" rx="102" ry="10" fill="#FFFFFF" stroke="#5A0618" strokeWidth="5" />
         <g className="cl-lid">
           <path
             d="M30 164 C30 100 70 66 110 66 C150 66 190 100 190 164 Z"
@@ -539,7 +539,7 @@ export function Cloche() {
           <path
             d="M56 128 C60 104 76 88 96 82"
             fill="none"
-            stroke="#FDF2E8"
+            stroke="#FFFFFF"
             strokeWidth="6"
             strokeLinecap="round"
             opacity=".8"
@@ -568,8 +568,8 @@ export function Cloche() {
           <g className="cl-eyes">
             <circle cx="92" cy="122" r="6" fill="#5A0618" />
             <circle cx="128" cy="122" r="6" fill="#5A0618" />
-            <circle cx="94" cy="120" r="2" fill="#FDF2E8" />
-            <circle cx="130" cy="120" r="2" fill="#FDF2E8" />
+            <circle cx="94" cy="120" r="2" fill="#FFFFFF" />
+            <circle cx="130" cy="120" r="2" fill="#FFFFFF" />
           </g>
           <path
             className="cl-happy"

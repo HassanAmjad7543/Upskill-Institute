@@ -1,7 +1,7 @@
 /* Courses, ported from the approved canvas. Rules are scoped under .crs (or its own .crs-* names). */
 .crs {
-  background: #fdf2e8;
-  color: #5a0618;
+  background: #ffffff;
+  color: var(--color-ink);
   font-family: var(--font-sans);
   padding: calc(100vw * 96 / 1440) calc(100vw * 32 / 1440) calc(100vw * 110 / 1440);
 }
@@ -149,7 +149,7 @@
 .crs .card-sub {
   margin: 5px 0 0;
   font: 400 13px/1.35 var(--font-sans);
-  color: #8a5560;
+  color: var(--color-ink-soft);
 }
 .crs .card a:focus-visible {
   outline: 2px solid #5a0618;
@@ -253,7 +253,7 @@
   font-weight: 600;
   font-size: 1em;
   line-height: 1;
-  color: #5a0618;
+  color: var(--color-ink);
   white-space: nowrap;
 }
 .crs.anim-ready .cd-l {
