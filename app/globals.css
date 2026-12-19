@@ -90,14 +90,29 @@ html[data-motion="full"] [data-reveal][data-shown] {
   }
 }
 
-/* Mouse pointers only: a hand-drawn piping bag cursor (a swirl of cream over anything clickable), and the
-   oven-thermometer scrollbar (ThermoScrollbar) in place of the browser's own. */
+/* Mouse pointers only: a hand-drawn piping bag cursor (a swirl of cream over anything clickable), and a
+   slim burgundy scrollbar on an ivory track whose thumb turns gold while hovered or dragged. The page and every
+   scrolling box inside a section get it; boxes that hide their bar on purpose (phone swipe rows) keep doing so. */
 @media (pointer: fine) {
-  html {
-    scrollbar-width: none;
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+    background: var(--color-ivory);
   }
-  html::-webkit-scrollbar {
-    display: none;
+  ::-webkit-scrollbar-thumb {
+    border-radius: 4px;
+    background: var(--color-burgundy);
+  }
+  ::-webkit-scrollbar-thumb:hover,
+  ::-webkit-scrollbar-thumb:active {
+    background: var(--color-gold);
+  }
+  /* Firefox: same colours, no hover. Kept out of Chrome, where scrollbar-color would switch off the rules above. */
+  @supports not selector(::-webkit-scrollbar) {
+    * {
+      scrollbar-width: thin;
+      scrollbar-color: var(--color-burgundy) var(--color-ivory);
+    }
   }
   body {
     cursor:

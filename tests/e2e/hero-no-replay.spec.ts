@@ -4,6 +4,8 @@ import { expect, test } from "@playwright/test";
 // played again. While the page's JavaScript started up, the motion setting was briefly written as
 // "none", which removed the CSS animation, then "full", which restarted it.
 test("each hero letter animates once and the motion setting is never wrongly 'none'", async ({ page }) => {
+  // The loading screen is tested on its own (loader.spec.ts); skip it so the hero starts at load.
+  await page.addInitScript(() => sessionStorage.setItem("ldr", "1"));
   await page.addInitScript(() => {
     const w = window as unknown as { __starts: number; __motion: string[] };
     w.__starts = 0;

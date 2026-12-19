@@ -8,6 +8,7 @@ export const site = {
   tagline: "From first knife skills to first kitchen job.",
   whatsappNumber: "+971 54 523 3740",
   replyMinutes: "[__]",
+  loaderHint: "Plating up your kitchen…",
   replyHours: "[Reply hours]",
   address: {
     line1: "Shop S01, Greece Cluster L12",

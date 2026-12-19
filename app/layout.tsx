@@ -2,10 +2,10 @@ import type { Metadata } from "next";
 import { Caveat, Inter, Old_Standard_TT } from "next/font/google";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
+import { Loader } from "@/components/motion/Loader";
 import { MotionTierProvider } from "@/components/motion/MotionTierProvider";
 import { RevealOnScroll } from "@/components/motion/RevealOnScroll";
 import { SmoothScroll } from "@/components/motion/SmoothScroll";
-import { ThermoScrollbar } from "@/components/motion/ThermoScrollbar";
 import { site } from "@/content/site";
 import { getSiteUrl } from "@/lib/site-url";
 import "./globals.css";
@@ -39,12 +39,16 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${oldStandard.variable} ${inter.variable} ${caveat.variable}`}>
+    <html
+      lang="en"
+      className={`${oldStandard.variable} ${inter.variable} ${caveat.variable}`}
+      suppressHydrationWarning
+    >
       <body>
+        <Loader />
         <MotionTierProvider>
           <SmoothScroll />
           <RevealOnScroll />
-          <ThermoScrollbar />
           <Header />
           <main id="main">{children}</main>
           <Footer />
