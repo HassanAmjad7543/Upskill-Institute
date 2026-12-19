@@ -5,8 +5,8 @@
   min-height: 680px;
   max-height: 1000px;
   overflow: hidden;
-  background: #fdf2e8;
-  color: #5a0618;
+  background: #ffffff;
+  color: var(--color-ink);
   isolation: isolate;
 }
 .gal * {
@@ -62,7 +62,7 @@
   margin: 18px auto 0;
   max-width: 440px;
   font: 400 17px/1.5 var(--font-sans);
-  color: rgba(90, 6, 24, 0.82);
+  color: var(--color-ink-soft);
 }
 .gal-btn {
   display: inline-flex;

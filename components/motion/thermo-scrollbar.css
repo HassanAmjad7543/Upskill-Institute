@@ -24,7 +24,7 @@
     box-sizing: border-box;
     border: 2px solid var(--color-burgundy);
     border-radius: 6px;
-    background: #fffaf3;
+    background: #ffffff;
   }
   .thermo-fill {
     position: absolute;

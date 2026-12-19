@@ -74,7 +74,7 @@ export function Pal() {
         <g className="pal-head">
           <path
             d="M92 94 C62 90 60 52 92 48 C86 18 130 6 144 30 C158 4 206 12 202 46 C234 46 236 92 202 96 Z"
-            fill="#FDF2E8"
+            fill="#FFFFFF"
             stroke="#5A0618"
             strokeWidth="4"
             strokeLinejoin="round"
@@ -92,15 +92,15 @@ export function Pal() {
             width="112"
             height="62"
             rx="14"
-            fill="#FDF2E8"
+            fill="#FFFFFF"
             stroke="#5A0618"
             strokeWidth="4"
           />
           <g className="pal-eyes">
             <circle cx="130" cy="118" r="6" fill="#5A0618" />
             <circle cx="166" cy="118" r="6" fill="#5A0618" />
-            <circle cx="132" cy="116" r="2" fill="#FDF2E8" />
-            <circle cx="168" cy="116" r="2" fill="#FDF2E8" />
+            <circle cx="132" cy="116" r="2" fill="#FFFFFF" />
+            <circle cx="168" cy="116" r="2" fill="#FFFFFF" />
           </g>
           <path
             className="pal-happy"
@@ -122,10 +122,10 @@ export function Pal() {
             strokeWidth="4"
             strokeLinecap="round"
           />
-          <circle cx="226" cy="74" r="9" fill="#FDF2E8" stroke="#5A0618" strokeWidth="4" />
+          <circle cx="226" cy="74" r="9" fill="#FFFFFF" stroke="#5A0618" strokeWidth="4" />
         </g>
-        <ellipse cx="104" cy="160" rx="13" ry="9" fill="#FDF2E8" stroke="#5A0618" strokeWidth="4" />
-        <ellipse cx="192" cy="160" rx="13" ry="9" fill="#FDF2E8" stroke="#5A0618" strokeWidth="4" />
+        <ellipse cx="104" cy="160" rx="13" ry="9" fill="#FFFFFF" stroke="#5A0618" strokeWidth="4" />
+        <ellipse cx="192" cy="160" rx="13" ry="9" fill="#FFFFFF" stroke="#5A0618" strokeWidth="4" />
       </g>
     </svg>
   );
@@ -134,7 +134,7 @@ export function Pal() {
 export function Avatar() {
   return (
     <svg viewBox="0 0 60 60" aria-hidden="true">
-      <g fill="#FDF2E8" stroke="#5A0618" strokeWidth="3" strokeLinejoin="round">
+      <g fill="#FFFFFF" stroke="#5A0618" strokeWidth="3" strokeLinejoin="round">
         <path d="M17 33c-7-1-7-11 0-11-1-8 10-11 13-5 3-7 15-5 14 3 8 0 8 12 0 13Z" />
         <rect x="17" y="33" width="27" height="13" rx="3" />
       </g>

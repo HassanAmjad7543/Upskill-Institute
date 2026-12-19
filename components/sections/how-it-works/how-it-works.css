@@ -1,8 +1,8 @@
 /* ===== How it works (scroll-drawn path), from board G; scoped under .hiw ===== */
 .hiw {
   position: relative;
-  background: #fdf2e8;
-  color: #5a0618;
+  background: #ffffff;
+  color: var(--color-ink);
   font-family: var(--font-sans);
   overflow-x: clip;
 }
@@ -96,7 +96,7 @@
   line-height: 0.8;
   letter-spacing: -0.01em;
   white-space: nowrap;
-  color: #5a0618;
+  color: var(--color-ink);
   padding-top: 0.08em;
 }
 .hiw .w1 {
@@ -138,9 +138,9 @@
   padding: calc(var(--u) * 10) calc(var(--u) * 17);
   border: 1px solid #5a0618;
   border-radius: 100px;
-  background: #fffaf5;
+  background: #ffffff;
   font: 500 max(11px, calc(var(--u) * 12.5))/1.2 var(--font-sans);
-  color: #5a0618;
+  color: var(--color-ink);
   rotate: -5deg;
   z-index: 3;
 }

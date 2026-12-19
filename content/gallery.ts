@@ -12,7 +12,7 @@ export const gallerySection = {
       "/gallery/ph-4.png",
       "/gallery/ph-5.png",
     ],
-    background: "#FDF2E8",
+    background: "#FFFFFF",
     lineColor: "#D8BFAF",
     lineOpacity: 55,
     grid: 4,

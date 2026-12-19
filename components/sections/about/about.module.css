@@ -1,7 +1,7 @@
 .pin {
   position: relative;
   height: 260svh;
-  background: var(--color-ivory);
+  background: var(--color-paper);
   view-timeline: --about block;
 }
 
@@ -39,7 +39,7 @@
   letter-spacing: -1px;
   text-align: center;
   text-wrap: balance;
-  color: var(--color-burgundy);
+  color: var(--color-ink);
 }
 
 .text em {
@@ -79,7 +79,7 @@
   font-weight: 600;
   font-size: 1em;
   line-height: 1;
-  color: var(--color-burgundy);
+  color: var(--color-ink);
   white-space: nowrap;
   text-align: center;
 }
@@ -203,7 +203,7 @@
 
 @keyframes about-fill {
   from {
-    color: rgb(90 6 24 / 0.16);
+    color: rgb(20 20 20 / 0.12);
     scale: 1;
     rotate: 0deg;
   }
@@ -213,7 +213,7 @@
     rotate: var(--r);
   }
   to {
-    color: var(--color-burgundy);
+    color: var(--color-ink);
     scale: 1;
     rotate: 0deg;
   }
